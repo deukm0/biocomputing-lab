@@ -8,6 +8,7 @@
 !/requirements.txt
 !/common/
 !/01_Synapse-STA/
+!/02_ResorvoirComputing/
 # 프로젝트 허브(deukm0/project-hub)가 읽는 자매 파일 — 본문·구조도·대표 카드 데모
 !/.project.json
 !/.project.svg
@@ -25,3 +26,8 @@ __pycache__/
 /01_Synapse-STA/m2/figs/row_assign.png
 # 원신호 캐시 (원본 데이터 사본)
 /01_Synapse-STA/gap2/.cache/
+# 생물학적 원본 데이터와 논문은 로컬에만 보관
+/02_ResorvoirComputing/raw_data/
+/02_ResorvoirComputing/papers/
+# 공개 데이터의 시각화는 권리 확인 전 로컬 보관
+/02_ResorvoirComputing/figures/
