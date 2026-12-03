@@ -39,3 +39,16 @@ export BIOCOMP_DATA_DIR=/path/to/dataverse_files
 
 - 원시 신호에 샘플마다 약 0.0325 단위의 계단형 디지털 잡음이 있다. 창 9 미디안 필터로 제거된다(ED_FIG6a에서 확인).
 - Dataverse 파일이 원시 값인지 mV 변환 값인지는 아직 확인하지 않았다 (`01_Synapse-STA/METHOD.md` 참고).
+
+## 실험 2: Tohoku 음성 과제 데이터
+
+| 항목 | 내용 |
+|---|---|
+| 데이터셋 | Sumi et al., *PNAS* 2023 (도호쿠대). [Zenodo 7792577](https://zenodo.org/records/7792577) |
+| 라이선스 | **CC BY-NC-ND 4.0** → 재배포 금지, 원본·원본으로 만든 그림은 커밋하지 않는다 |
+| 위치 | `02_ResorvoirComputing/raw_data/Experiments/` (기본값). 다른 곳이면 `export TOHOKU_DATA_DIR=/path/to/Experiments` |
+| 로더 | `common/tohoku.py`, 테스트 `common/test_tohoku.py` |
+| 형식 | `Speech recognition task/NetworkN/{f1,m1}_{zero,one}{1..10}.csv`. 헤더 없는 CSV, 행 = 뉴런 60, 열 = 프레임 200(50 ms, 10초). 축 방향은 논문 기준 해석이며 Zenodo 설명과 충돌 |
+| 쓰는 범위 | 네 조건 × 10파일을 모두 갖춘 Network1~16 (17~29는 조건 구성이 다름). `Spon.csv`(자발 활동)는 Network11~14에 없음 |
+
+상세 점검: [02_ResorvoirComputing/docs/TOHOKU_DATA_AUDIT.md](02_ResorvoirComputing/docs/TOHOKU_DATA_AUDIT.md)
