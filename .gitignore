@@ -31,3 +31,6 @@ __pycache__/
 /02_ResorvoirComputing/papers/
 # 공개 데이터의 시각화는 권리 확인 전 로컬 보관
 /02_ResorvoirComputing/figures/
+# 계산 중간 저장(이어하기용)과 진행 로그
+/02_ResorvoirComputing/m2/results/parts/
+/02_ResorvoirComputing/m2/results/*.log
