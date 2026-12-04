@@ -17,6 +17,8 @@ from fig6a import load_trace  # noqa: E402
 from null_sta import PERIODS, null_stas  # noqa: E402
 import null_sta  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -94,6 +96,6 @@ ax.set_title("판정 전: 가짜 STA 최대 위치 (전체 24,000개씩)")
 ax.set_xlabel("STA 최대 위치 (샘플)")
 ax.legend(fontsize=8)
 fig.tight_layout()
-out = HERE / "figs" / "null_delay.png"
+out = FIGDIR / "gap2_null_delay.png"
 fig.savefig(out, dpi=120)
 print(f"그림: {out}")

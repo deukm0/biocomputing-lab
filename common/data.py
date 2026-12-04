@@ -1,6 +1,6 @@
 """공개 데이터(Harvard Dataverse, doi:10.7910/DVN/S4B1ES) 로더.
 
-데이터 위치: 환경변수 BIOCOMP_DATA_DIR, 없으면 <저장소>/dataverse_files.
+데이터 위치: <공용 데이터 폴더>/harvard_dataverse. 공용 데이터 폴더는 환경변수 BIOCOMP_DATA_DIR, 없으면 <저장소>/data.
 파일별 구조는 DATA.md 참고.
 """
 import os
@@ -15,9 +15,14 @@ FIG4D_SHEETS = ("AP", "AP_EPSP", "EPSP", "IPSP")
 TEMPLATE_NAMES = ("AP", "AP+EP", "EPSP", "IPSP")
 
 
-def data_dir() -> Path:
+def data_root() -> Path:
+    """실험끼리 공유하는 공용 데이터 폴더."""
     env = os.environ.get("BIOCOMP_DATA_DIR")
-    path = Path(env) if env else Path(__file__).resolve().parents[1] / "dataverse_files"
+    return Path(env) if env else Path(__file__).resolve().parents[1] / "data"
+
+
+def data_dir() -> Path:
+    path = data_root() / "harvard_dataverse"
     if not path.is_dir():
         raise FileNotFoundError(f"데이터 폴더가 없다: {path} (BIOCOMP_DATA_DIR 확인)")
     return path

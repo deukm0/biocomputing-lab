@@ -1,6 +1,6 @@
 """Tohoku 음성 과제 데이터(Sumi et al., PNAS 2023, Zenodo 7792577) 로더.
 
-데이터 위치: 환경변수 TOHOKU_DATA_DIR, 없으면 <저장소>/02_ResorvoirComputing/raw_data/Experiments.
+데이터 위치: <공용 데이터 폴더>/tohoku. 공용 데이터 폴더는 환경변수 BIOCOMP_DATA_DIR, 없으면 <저장소>/data.
 파일 하나 = 시행 하나 = 헤더 없는 CSV, 행 = 뉴런(60), 열 = 시간(200프레임, 50 ms, 10초).
 축 방향은 논문("뉴런 60개·20 Hz")과 파일 형태에 근거한 해석이다. Zenodo 설명과는 충돌한다(02 BRIEF 한계).
 """
@@ -19,11 +19,10 @@ TASK_DIR = "Speech recognition task"
 
 
 def data_dir() -> Path:
-    env = os.environ.get("TOHOKU_DATA_DIR")
-    default = Path(__file__).resolve().parents[1] / "02_ResorvoirComputing" / "raw_data" / "Experiments"
-    path = Path(env) if env else default
+    env = os.environ.get("BIOCOMP_DATA_DIR")
+    path = (Path(env) if env else Path(__file__).resolve().parents[1] / "data") / "tohoku"
     if not (path / TASK_DIR).is_dir():
-        raise FileNotFoundError(f"Tohoku 데이터가 없다: {path / TASK_DIR} (TOHOKU_DATA_DIR 확인)")
+        raise FileNotFoundError(f"Tohoku 데이터가 없다: {path / TASK_DIR} (BIOCOMP_DATA_DIR 확인)")
     return path / TASK_DIR
 
 

@@ -14,6 +14,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from data import FS, load_fig4g  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -41,7 +43,7 @@ for ax in axes:
         ax.axvline(x, color=c, ls="--", lw=1, label=lab if ax is axes[1] else None)
     ax.set_xlabel("STA 최대 위치 (샘플, 235 = 출발 스파이크)")
 axes[1].legend()
-out = Path(__file__).with_name("figs") / "ap_peak_hist.png"
+out = FIGDIR / "m2_ap_peak_hist.png"
 fig.tight_layout()
 fig.savefig(out, dpi=130)
 print(f"그림: {out}")

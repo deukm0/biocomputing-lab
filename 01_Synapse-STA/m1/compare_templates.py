@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from data import TEMPLATE_NAMES, load_templates  # noqa: E402
 from templates import ap_epsp_template, base_templates  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -33,7 +35,7 @@ for ax, name in zip(axes, TEMPLATE_NAMES):
     ax.set_title(f"{name}  (최대 오차 {np.abs(paper[name] - code[name]).max():.1e})")
     ax.set_xlabel("샘플")
 axes[0].legend()
-out = Path(__file__).with_name("figs") / "templates_vs_code.png"
+out = FIGDIR / "m1_templates_vs_code.png"
 out.parent.mkdir(exist_ok=True)
 fig.tight_layout()
 fig.savefig(out, dpi=130)

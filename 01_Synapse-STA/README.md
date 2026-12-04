@@ -32,7 +32,10 @@
 | `common/data.py`, `common/test_data.py` | 데이터 경로·로더, 로더 테스트 | 이 저장소에서 작성 |
 | `common/templates.py` | 템플릿 4개(AP, EPSP, IPSP, AP+EPSP) 생성 | **논문 코드에서 옮김:** `CNEALib_Mapping.py`의 `Template_AP`, `Template_PSP`, 기본 템플릿 설정(2404~2406행) |
 | `common/judge.py` | STA 하나를 템플릿과 비교해 종류를 판정 | **논문 코드에서 옮김:** `CNEALib_Mapping.py` 2533~2672행 `Relation_Define_STA_v5` |
-| `01_Synapse-STA/session0`, `m1`~`m4`, `gap2` | 단계별 실험 스크립트와 그림 | 이 저장소에서 작성 |
+| `01_Synapse-STA/m0`~`m4` | 마일스톤별 실험 스크립트와 결과 표 | 이 저장소에서 작성 |
+| `01_Synapse-STA/gap2` | 추가 분석: 논문과 어긋난 부분(Fig6a 원신호·가짜 STA·판정 규칙 효과) | 이 저장소에서 작성 |
+
+그 밖의 폴더: `figures/`는 모든 그림(`m0_`~`m4_`, `gap2_`로 시작), `docs/`는 실험 1 전달노트(개인 노트, 커밋 안 함), `papers/`는 논문 보충자료 PDF(커밋 안 함). 원본 데이터는 저장소 루트의 `data/harvard_dataverse/`에 둔다([DATA.md](../DATA.md)).
 
 - **옮긴 코드의 권리:** 원본 저장소([JunWISN/CNEA_Intracellular_Shared](https://github.com/JunWISN/CNEA_Intracellular_Shared))에는 라이선스가 명시되어 있지 않다. 위 두 파일의 원 저작권은 원저자에게 있고, 논문 결과를 재현·검증하려는 목적으로만 옮겼다. 원저자가 요청하면 삭제한다.
 - **AI 활용:** 코드는 AI 코딩 도구(Claude Code)로 작성했다. 단계마다 무엇을 확인할지, 결과를 보기 전의 판정 기준([BRIEF.md](BRIEF.md)), 결과 해석과 논문과의 비교는 내가 정했다. 내가 낸 가설은 문서에 [내 아이디어]로 표시했다. 커밋마다 `Co-Authored-By: Claude`가 붙어 있다.
@@ -50,22 +53,22 @@
 | 틈 2 | 창 끝(469)에 몰린 EPSP 지연 측정 | 가짜 통과 중 끝 비율 ≥ 균등의 2배 / 구간 지도 재등장 ≤ 70% | **둘 다 충족 → 근거 있음** (4.4배, 60%) |
 
 ### 그림 1. 템플릿: 그림과 판정 코드가 다르다 (M1)
-![](m1/figs/templates_vs_code.png)
+![](figures/m1_templates_vs_code.png)
 
 같은 함수인데 AP만 설정값이 다르다. Fig4g의 AP 쌍 3,008개는 판정 코드 쪽 위치(234번)에 몰려 있다 (67%가 ±5 안). 그래서 그림만 다르게 그린 것으로 본다.
 
 ### 그림 2. 원신호에서 직접 판정하면 (M3)
-![](m3/figs/judge_fig4d.png)
+![](figures/m3_judge_fig4d.png)
 
 창이 14~29개뿐이라 잡음이 반응보다 크다. 무작위 시점으로 만든 STA도 PCC 0.72~0.76까지 나온다. IPSP 쌍의 반응은 30~50ms에 왔는데, 템플릿을 옮길 수 있는 범위(12~25ms) 밖이라 놓쳤다.
 
 ### 그림 3. 대조 접시마다 FP rate가 다르다 (M4)
-![](m4/figs/m4_fp_rate.png)
+![](figures/m4_fp_rate.png)
 
 평균은 논문과 같다. 하지만 접시 하나씩 보면 IPSP는 0~48.6%로 퍼지고, 10% 규칙을 지키는 데 필요한 θ가 접시에 따라 0.80~0.94다. 논문의 "FP rate"는 (대조 접시에서 임계값을 넘은 쌍 수) ÷ (실제 접시에서 넘은 쌍 수)로, 교과서의 거짓양성률(FPR)이나 FDR과 다른 지표다. 분모가 실제로 판정된 쌍 수라서 100%를 넘을 수 있다.
 
 ### 그림 4. 창 제외 규칙이 무작위 평균에도 오르막을 만든다 (틈 2)
-![](gap2/figs/rule_effect.png)
+![](figures/gap2_rule_effect.png)
 
 무작위 시점으로 평균을 내면 원래 평평해야 한다. 규칙을 켜면 발화가 있는 구간에서 창 끝으로 갈수록 오른다. 이 오르막이 정렬 범위 끝에 걸리면 EPSP처럼 보인다.
 - **빈 입력 검사:** 가짜 STA 24,000개 중 EPSP로 통과한 52개의 19.2%가 지연 460~469에 있었다 (균등하면 4.4%).
@@ -124,9 +127,9 @@ PY=~/.venvs/biocomp/bin/python
 cd common && $PY test_data.py && cd ..
 
 # 세션 0: 평균으로 잡음 줄이기
-$PY 01_Synapse-STA/session0/averaging_demo.py
-$PY 01_Synapse-STA/session0/raw_signal.py EPSP
-$PY 01_Synapse-STA/session0/snr_explained.py
+$PY 01_Synapse-STA/m0/averaging_demo.py
+$PY 01_Synapse-STA/m0/raw_signal.py EPSP
+$PY 01_Synapse-STA/m0/snr_explained.py
 
 # M1 템플릿 재생성
 $PY 01_Synapse-STA/m1/compare_templates.py

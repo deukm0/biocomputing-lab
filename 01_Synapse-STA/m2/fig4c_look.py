@@ -13,6 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from data import FS, load_fig4c  # noqa: E402
 from templates import base_templates, template_psp  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -51,7 +53,7 @@ im = ax.imshow(corr.reshape(64, 64), cmap="RdBu_r", vmin=-1, vmax=1)
 ax.set_title("칩 위 EPSP 상관", fontsize=9)
 fig.colorbar(im, ax=ax, fraction=0.046)
 fig.supxlabel("출발 스파이크 기준 시간 (ms)")
-out = Path(__file__).with_name("figs") / "fig4c_look.png"
+out = FIGDIR / "m2_fig4c_look.png"
 fig.tight_layout()
 fig.savefig(out, dpi=120)
 print(f"진폭 중앙값 {np.median(amp):.4f}, 상관>0.8 {np.sum(corr > 0.8)}줄, 그림: {out}")

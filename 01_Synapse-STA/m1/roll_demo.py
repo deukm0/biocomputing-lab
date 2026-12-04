@@ -16,6 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from data import FS  # noqa: E402
 from templates import base_templates, template_psp  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -44,7 +46,7 @@ for ax, tmpl, title, r in [(axes[0], base, "① 고정 템플릿 (최대 344번 
     ax.set_title(f"{title}\n피어슨 상관 = {r:.3f}")
     ax.set_xlabel("출발 스파이크 기준 시간 (ms)")
 axes[0].legend(loc="lower right")
-out = Path(__file__).with_name("figs") / "roll_demo.png"
+out = FIGDIR / "m1_roll_demo.png"
 fig.tight_layout()
 fig.savefig(out, dpi=130)
 print(f"그림: {out}")

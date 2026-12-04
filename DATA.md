@@ -13,11 +13,22 @@
 
 ## 위치와 설정
 
-원본은 `dataverse_files/`에 두고 **커밋하지 않는다.** 다른 곳에 두면 환경변수로 알려준다. 읽을 때는 `common/data.py`의 로더를 쓴다.
+모든 원본은 저장소 루트의 공용 데이터 폴더 `data/`에 두고 **커밋하지 않는다.** 실험끼리 같은 데이터를 쓸 수 있게 실험 폴더 밖에 둔다.
+
+| 하위 폴더 | 내용 |
+|---|---|
+| `data/harvard_dataverse/` | 실험 1: 하버드 Dataverse 34개 파일 |
+| `data/tohoku/` | 실험 2: Tohoku 음성·정적 패턴 과제 (`Speech recognition task/`, `Static pattern recognition task/`) |
+| `data/zenodo_mnist/` | Zenodo 20413192 (MNIST, 배양 1개). [점검 문서](docs/PUBLIC_DATA_SURVEY.md) |
+| `data/zenodo_organoid/` | Zenodo 17684862 (오가노이드 cartpole, 요약 통계) |
+
+공용 데이터 폴더를 다른 곳에 두면 환경변수 하나로 알려준다. 로더는 그 아래 하위 폴더를 읽는다.
 
 ```bash
-export BIOCOMP_DATA_DIR=/path/to/dataverse_files
+export BIOCOMP_DATA_DIR=/path/to/data
 ```
+
+실험 1은 `common/data.py`, 실험 2는 `common/tohoku.py`의 로더를 쓴다.
 
 ## 실험 1에서 쓰는 파일
 
@@ -30,7 +41,7 @@ export BIOCOMP_DATA_DIR=/path/to/dataverse_files
 | `Fig4b_Actual_STA.txt`, `Fig4b_Cross-dish_STA_10_groups.txt` | 상관계수 값만 (파형 아님). 실제 vs 다른 접시 대조군. Actual = 가장 활발한 출발 1,000개 × 4,096, EPSP 템플릿 |
 | `ED_FIG2b.txt` | 위와 같은 4,096,000쌍의 4개 템플릿 PCC (열 AP, APEP, EPSP, IPSP) |
 | `Fig4e.xlsx`, `ED_FIG4.xlsx`, `Fig4f.xlsx` | 20분 구간 지도 6장·4장(4열, 피크 없음), 정제 전 합친 지도 72,887행 |
-| Supplementary Information (Nature, 수동 다운로드) | `01_Synapse-STA/41551_2025_1352_MOESM1_ESM.pdf`. SI Fig 11 = Fig4c의 판정 라벨. 커밋 안 함 |
+| Supplementary Information (Nature, 수동 다운로드) | `01_Synapse-STA/papers/41551_2025_1352_MOESM1_ESM.pdf`. SI Fig 11 = Fig4c의 판정 라벨. 커밋 안 함 |
 
 - 픽셀 번호 = 행×100 + 열 (1부터, 예: 5258 = 52행 58열). 칩 64×64, 픽셀 간격 20μm.
 - 종류별 개수: EPSP 63,574 / AP+EPSP 4,065 / AP 3,008 / IPSP 480 (논문과 일치).
@@ -46,7 +57,8 @@ export BIOCOMP_DATA_DIR=/path/to/dataverse_files
 |---|---|
 | 데이터셋 | Sumi et al., *PNAS* 2023 (도호쿠대). [Zenodo 7792577](https://zenodo.org/records/7792577) |
 | 라이선스 | **CC BY-NC-ND 4.0** → 재배포 금지, 원본·원본으로 만든 그림은 커밋하지 않는다 |
-| 위치 | `02_ResorvoirComputing/raw_data/Experiments/` (기본값). 다른 곳이면 `export TOHOKU_DATA_DIR=/path/to/Experiments` |
+| 위치 | `data/tohoku/` (공용 데이터 폴더 아래, 위 "위치와 설정" 참고) |
+| 사전 점검 | [TOHOKU_DATA_AUDIT.md](02_ResorvoirComputing/docs/TOHOKU_DATA_AUDIT.md): 파일 구조, 축 방향 충돌, 자료의 한계 |
 | 로더 | `common/tohoku.py`, 테스트 `common/test_tohoku.py` |
 | 형식 | `Speech recognition task/NetworkN/{f1,m1}_{zero,one}{1..10}.csv`. 헤더 없는 CSV, 행 = 뉴런 60, 열 = 프레임 200(50 ms, 10초). 축 방향은 논문 기준 해석이며 Zenodo 설명과 충돌 |
 | 쓰는 범위 | 네 조건 × 10파일을 모두 갖춘 Network1~16 (17~29는 조건 구성이 다름). `Spon.csv`(자발 활동)는 Network11~14에 없음 |

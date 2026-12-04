@@ -17,6 +17,8 @@ sys.path.insert(0, str(HERE))
 from fig6a import FS, load_trace  # noqa: E402
 from null_sta import L, PERIODS, PRE  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 rng = np.random.default_rng(1)
@@ -50,6 +52,6 @@ for ax in axes[-1]:
     ax.set_xlabel("무작위 시점 기준 시간 (ms)")
 fig.suptitle("무작위 시점 10만 개 평균 (앞 25ms 평균을 0으로). 점선 = 정렬 범위 끝(470)")
 fig.tight_layout()
-out = HERE / "figs" / "rule_effect.png"
+out = FIGDIR / "gap2_rule_effect.png"
 fig.savefig(out, dpi=110)
 print(f"그림: {out}")

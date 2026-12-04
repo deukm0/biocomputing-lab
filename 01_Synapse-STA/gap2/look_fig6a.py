@@ -14,6 +14,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fig6a import FS, load_trace  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -38,6 +40,6 @@ axes[0, 0].legend(loc="upper right", fontsize=8)
 axes[0, 0].set_title("전체 33분 (x: 분)")
 axes[0, 1].set_title("5분 지점 2초 확대 (x: ms)")
 fig.tight_layout()
-out = Path(__file__).with_name("figs") / "fig6a_look.png"
+out = FIGDIR / "gap2_fig6a_look.png"
 fig.savefig(out, dpi=110)
 print(f"그림: {out}")

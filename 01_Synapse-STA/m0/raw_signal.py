@@ -12,11 +12,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
 FS = 1205120 / 128
-DATA = Path(__file__).resolve().parents[2] / "dataverse_files" / "Fig4d.xlsx"
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+from data import data_dir  # noqa: E402
+
+DATA = data_dir() / "Fig4d.xlsx"
 sheet = sys.argv[1] if len(sys.argv) > 1 else "EPSP"
 
 df = pd.read_excel(DATA, sheet_name=sheet)
@@ -42,6 +47,6 @@ axes[0, 1].set_title("Pre에서 가장 큰 스파이크 주변 75ms")
 axes[1, 0].set_xlabel("시간 (초)")
 axes[1, 1].set_xlabel("스파이크 기준 시간 (ms)")
 fig.tight_layout()
-out = Path(__file__).parent / "figs" / f"raw_signal_{sheet}.png"
+out = FIGDIR / f"m0_raw_signal_{sheet}.png"
 fig.savefig(out, dpi=130)
 print("저장:", out)

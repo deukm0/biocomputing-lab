@@ -5,7 +5,7 @@
 ## 확인한 자료
 
 - Sumi et al., *Biological neurons act as generalization filters in reservoir computing*, PNAS, [논문 DOI](https://doi.org/10.1073/pnas.2217008120). 로컬 본문 PDF의 Methods 및 그림 설명 확인.
-- [Zenodo 공개 데이터](https://zenodo.org/records/7792577), 로컬 `../raw_data/Experiments/`의 CSV 2,346개를 파일명·형태·SHA-256 기준으로 확인. 값은 칼슘 형광 ΔF/F이고 50 ms/frame이다. 전기적 스파이크 원신호가 아니다.
+- [Zenodo 공개 데이터](https://zenodo.org/records/7792577), 로컬 `data/tohoku/`(저장소 루트)의 CSV 2,346개를 파일명·형태·SHA-256 기준으로 확인. 값은 칼슘 형광 ΔF/F이고 50 ms/frame이다. 전기적 스파이크 원신호가 아니다.
 - 공간 패턴: 네트워크 폴더 26개, CSV 1,101개(자발 반응 21개, 나머지 1,080개). StimA/B/C는 자극 위치 위/중간/아래, half/quarter는 면적 축소다.
 - 음성: 네트워크 폴더 29개, CSV 1,245개(자발 반응 25개, 나머지 1,220개). f1/m1은 화자 성별, zero/one 등은 숫자이며 reverse는 시간 역전 입력이다. 조건은 폴더마다 다르다. 예를 들어 Speech Network1은 f1/m1 × zero/one 각 10개와 Spon 1개, Network17은 f1 zero/one 각 10개와 Spon 1개다.
 - 자극 파일 전체는 60행 × 200열, Spon 전체는 60행 × 6,000열이며 CSV 내 행 길이는 일정하다. 논문은 네트워크당 60개 뉴런, 20 Hz 촬영을 기술하므로 행이 뉴런·열이 시간이라는 해석이 그럴듯하다. 단 Zenodo 설명은 열이 뉴런·행이 프레임이라 적어 방향이 충돌한다. 실제 축은 저자 확인 또는 추가 증거 전까지 추정이며 하드코딩하지 않는다.

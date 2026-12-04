@@ -17,6 +17,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from common.data import load_fig4d  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -76,6 +78,6 @@ fig.suptitle("왼쪽 Pre: 주황 = 기준선, 회색 세로선 = 0.2초 칸, 빨
              "오른쪽 Post: 빨강 = 평균+1 mV, 파랑 = 평균-0.25 mV (넘으면 그 창은 STA 평균에서 제외)",
              fontsize=10)
 fig.tight_layout(rect=(0, 0, 1, 0.96))
-out = Path(__file__).parent / "figs" / "fig4d_look.png"
+out = FIGDIR / "m3_fig4d_look.png"
 fig.savefig(out, dpi=120)
 print("저장:", out)

@@ -13,6 +13,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import FuncFormatter, NullFormatter
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["mathtext.fontset"] = "dejavusans"
@@ -57,7 +59,7 @@ ax.legend(fontsize=8)
 axes[-2].set_xlabel("출발 스파이크 기준 시간 (ms)")
 
 fig.tight_layout()
-out = Path(__file__).parent / "figs" / "averaging_demo.png"
+out = FIGDIR / "m0_averaging_demo.png"
 fig.savefig(out, dpi=130)
 for n, s in zip(NS, residual_sd):
     print(f"N={n:>6}: 남은 잡음 {s:.3f}  (이론 {NOISE_SD / np.sqrt(n):.3f})")

@@ -11,6 +11,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -40,6 +42,6 @@ for ax, n in zip(axes, NS):
     ax.legend(loc="upper right", fontsize=8)
 axes[-1].set_xlabel("출발 스파이크 기준 시간 (ms)")
 fig.tight_layout()
-out = Path(__file__).parent / "figs" / "snr_explained.png"
+out = FIGDIR / "m0_snr_explained.png"
 fig.savefig(out, dpi=130)
 print("저장:", out)

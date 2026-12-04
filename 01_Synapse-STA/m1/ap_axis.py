@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from data import FS, load_templates  # noqa: E402
 from templates import base_templates  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -39,7 +41,7 @@ ax.set_xlabel("출발 스파이크 기준 시간 (ms)   ※ 샘플 1개 ≈ 0.10
 ax.set_ylabel("정규화 전압")
 ax.set_title("AP 템플릿 두 개: 같은 함수, 다른 설정값")
 ax.legend(loc="upper right")
-out = Path(__file__).with_name("figs") / "ap_axis.png"
+out = FIGDIR / "m1_ap_axis.png"
 fig.tight_layout()
 fig.savefig(out, dpi=130)
 print(f"그림: {out}")

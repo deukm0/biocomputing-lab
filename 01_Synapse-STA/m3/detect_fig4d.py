@@ -13,6 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common.data import load_fig4d  # noqa: E402
 from detect import FS, PRE, STA_LEN, detect, sta  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -72,6 +74,6 @@ for row, sheet in enumerate(SHEETS):
 axes[-1, 0].set_xlabel("시간 (초)")
 axes[-1, 1].set_xlabel("출발 스파이크 기준 시간 (ms)")
 fig.tight_layout()
-out = Path(__file__).parent / "figs" / "detect_fig4d.png"
+out = FIGDIR / "m3_detect_fig4d.png"
 fig.savefig(out, dpi=120)
 print("\n저장:", out)

@@ -14,6 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from data import load_fig4c  # noqa: E402
 from judge import TYPES, correlations, judge  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 SOURCE = 5106
@@ -67,7 +69,7 @@ ax.set_yscale("log")
 ax.set_xlabel("임계값 (네 종류에 똑같이 적용)"); ax.set_ylabel("연결 수 (로그 눈금)")
 ax.set_title("③ 임계값별 연결 수")
 ax.legend(fontsize=7, ncol=2)
-out = Path(__file__).with_name("figs") / "threshold_curve.png"
+out = FIGDIR / "m2_threshold_curve.png"
 fig.tight_layout()
 fig.savefig(out, dpi=120)
 print(f"그림: {out}")

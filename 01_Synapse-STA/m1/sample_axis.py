@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from data import FS  # noqa: E402
 from templates import base_templates  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -31,7 +33,7 @@ ax.set_xlabel("출발 스파이크 기준 시간 (ms)   ※ 샘플 1개 = 1/9,41
 ax.set_ylabel("정규화 전압")
 ax.set_ylim(0, 1.12)
 ax.set_title("EPSP 템플릿: 705샘플 = 약 75ms 창")
-out = Path(__file__).with_name("figs") / "sample_axis.png"
+out = FIGDIR / "m1_sample_axis.png"
 fig.tight_layout()
 fig.savefig(out, dpi=130)
 print(f"그림: {out}")

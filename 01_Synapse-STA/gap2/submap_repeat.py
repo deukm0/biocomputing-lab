@@ -19,6 +19,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "common"))
 from data import data_dir, load_fig4g  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -65,6 +67,6 @@ axes[1].set_xlabel("6장 중 등장 장수")
 axes[1].set_title("등장 장수 분포 (상관값 구분 없이)")
 axes[1].legend()
 fig.tight_layout()
-out = HERE / "figs" / "submap_repeat.png"
+out = FIGDIR / "gap2_submap_repeat.png"
 fig.savefig(out, dpi=120)
 print(f"그림: {out}")

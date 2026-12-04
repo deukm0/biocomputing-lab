@@ -1,5 +1,5 @@
 # 허용 목록 방식: 루트의 모든 것을 무시하고, 저장소에 올릴 것만 꺼낸다.
-# 논문 PDF(00_papers), 원본 데이터(dataverse_files, 약 9GB), 개인 노트, 99_Archived는 절대 커밋하지 않는다.
+# 논문 PDF(00_papers, 실험별 papers/), 원본 데이터(data/, 약 9GB), 개인 노트, 99_Archived는 절대 커밋하지 않는다.
 /*
 !/.gitignore
 !/README.md
@@ -7,6 +7,7 @@
 !/DATA.md
 !/requirements.txt
 !/common/
+!/docs/
 !/01_Synapse-STA/
 !/02_ResorvoirComputing/
 # 프로젝트 허브(deukm0/project-hub)가 읽는 자매 파일 — 본문·구조도·대표 카드 데모
@@ -16,21 +17,22 @@
 !/.project.demo.html
 
 # 허용한 폴더 안에서도 제외
-/01_Synapse-STA/실험1_전달노트_ClaudeCode.md
 *.pdf
 __pycache__/
 *.pyc
 .DS_Store
 .env
-# 논문 그림 일부가 들어간 그림
-/01_Synapse-STA/m2/figs/row_assign.png
-# 원신호 캐시 (원본 데이터 사본)
+# 개인 노트
+/docs/개인실험_전체정리.md
+/01_Synapse-STA/docs/
+# 실험별 논문 (이 실험에서만 쓰는 것. 공통 논문은 00_papers/)
+/*/papers/
+# 01: 논문 그림 일부가 들어간 그림 (나머지 01 그림은 CC0 데이터로 만들어 커밋한다)
+/01_Synapse-STA/figures/m2_row_assign.png
+# 01: 원신호 캐시 (원본 데이터 사본)
 /01_Synapse-STA/gap2/.cache/
-# 생물학적 원본 데이터와 논문은 로컬에만 보관
-/02_ResorvoirComputing/raw_data/
-/02_ResorvoirComputing/papers/
-# 공개 데이터의 시각화는 권리 확인 전 로컬 보관
+# 02: Tohoku 데이터(CC BY-NC-ND)로 만든 그림은 권리 확인 전 로컬 보관
 /02_ResorvoirComputing/figures/
-# 계산 중간 저장(이어하기용)과 진행 로그
+# 02: 계산 중간 저장(이어하기용)과 진행 로그
 /02_ResorvoirComputing/m2/results/parts/
 /02_ResorvoirComputing/m2/results/*.log

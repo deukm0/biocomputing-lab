@@ -3,6 +3,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 OUT = Path(__file__).parent
 m = pd.read_csv(OUT / "fp_rate_vs_paper.csv")
 HEAD = {"EPSP": 0.80, "AP": 0.80, "AP+EPSP": 0.80, "IPSP": 0.89}
@@ -28,5 +30,5 @@ axes[0].set_ylabel("paper 'FP rate' (%) = cross count / actual count")
 axes[0].legend(fontsize=8)
 fig.suptitle("M4: cross-dish FP rate recomputed from published PCCs (orange = dish over 10% at paper θ; IPSP dish 2 at θ=0.80 is 280%, off scale)")
 fig.tight_layout()
-fig.savefig(OUT / "figs" / "m4_fp_rate.png", dpi=130)
+fig.savefig(FIGDIR / "m4_fp_rate.png", dpi=130)
 print("saved")

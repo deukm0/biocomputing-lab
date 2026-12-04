@@ -49,7 +49,7 @@
 
 ### 4.1 Zenodo 20413192 (Iannello, MNIST on HD-MEA)
 
-위치: `raw_data/zenodo_20413192_mnist/MNIST_DIV54_MiBi_N1/`. Safari가 zip을 풀어서 받았기 때문에 zip 체크섬은 대조하지 못했다.
+위치: `data/zenodo_mnist/MNIST_DIV54_MiBi_N1/`(저장소 루트). Safari가 zip을 풀어서 받았기 때문에 zip 체크섬은 대조하지 못했다.
 
 - `.pt` 200개와 `_params.json`. 한 파일은 이미지 한 장에 대한 한 시행이다. 폴더 이름이 정답 숫자이고 `label`과 일치한다. 라벨별 개수는 6번 12개에서 4번 30개로 불균등.
 - 한 파일에는 MNIST 입력 이미지(28×28, 값 0~1), 스파이크 시각 8,500~13,500개와 전극 번호, 파형 78점, 전극별 잡음, 자극 시각이 들어 있다. `raw`는 비어 있고 `pred`는 거의 0으로 채워지지 않은 값이므로 쓰지 않는다.
@@ -61,7 +61,7 @@
 
 ### 4.2 Zenodo 17684862 (Robbins, 오가노이드 cartpole)
 
-위치: `raw_data/zenodo_17684862_organoid/`. MD5가 Zenodo 값과 일치.
+위치: `data/zenodo_organoid/`(저장소 루트). MD5가 Zenodo 값과 일치.
 
 - 실험 38개, 오가노이드 16개, 배양 배치 7개. 전극 8개 단위의 요약 통계다.
 - `baseline`: 유닛 수, 발화율, STTC 연결성 8×8.
@@ -95,5 +95,5 @@
 
 ## 6. 다음에 정할 것
 
-- Tohoku 기본 실험(`EXPERIMENT_PLAN.md`)은 계획대로 진행한다.
+- Tohoku 기본 실험(`02_ResorvoirComputing/docs/EXPERIMENT_PLAN.md`)은 계획대로 진행한다.
 - 여러 논문의 아이디어와 자료를 합친 새 실험은 데이터를 다 본 뒤 계획에 추가한다. 후보 하나: Tohoku 네트워크 16개 사이에서 헤드 이식(KT 유사)을 시도하는 것(계획서 5번의 후속). [내 아이디어] 형광에서 스파이크를 추정해 입력으로 쓰는 안은 계획서가 "스파이크 추정 별도 실험"으로 분리한 항목이므로 묶는 방식을 따로 결정한다. 가설과 판정 기준은 BRIEF에 사용자가 직접 쓴다.

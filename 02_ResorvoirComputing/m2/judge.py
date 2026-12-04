@@ -111,15 +111,16 @@ def main(task):
     figdir.mkdir(exist_ok=True)
     fig.savefig(figdir / f"m2_{task}_accuracy.png", dpi=120)
 
-    # 그림 2: 혼동 행렬 (cv10, 16개 네트워크 합)
+    # 그림 2: 혼동 행렬 (cv10, 없으면 화자 전환의 transfer, 16개 네트워크 합)
+    cs = "cv10" if "cv10" in schemes else schemes[0]
     fig, axes = plt.subplots(1, len(methods), figsize=(3.4 * len(methods), 3.8))
     for ax, m in zip(axes, methods):
-        conf = sum(get(n, "cv10", m)["conf"] for n in nets)
+        conf = sum(get(n, cs, m)["conf"] for n in nets)
         ax.imshow(conf, cmap="Blues")
         for a in range(K):
             for b in range(K):
                 ax.text(b, a, conf[a, b], ha="center", va="center")
-        ax.set_title(f"[{group(m)}] {m} · cv10 (16개 합)", fontsize=9)
+        ax.set_title(f"[{group(m)}] {m} · {cs} (16개 합)", fontsize=9)
         ax.set_xlabel("예측")
         ax.set_ylabel("정답")
     fig.tight_layout()

@@ -19,6 +19,8 @@ from judge import THRESHOLDS, judge  # noqa: E402
 from templates import base_templates  # noqa: E402
 from detect import FS, detect, sta  # noqa: E402
 
+FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
+
 plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -62,6 +64,6 @@ for name, avg, n in cases:
 
 fig.suptitle("Fig4d로 직접 만든 STA vs 템플릿 (AP·AP_EPSP는 창 0개라 판정 불가)", fontsize=11)
 fig.tight_layout(rect=(0, 0, 1, 0.94))
-out = Path(__file__).parent / "figs" / "judge_fig4d.png"
+out = FIGDIR / "m3_judge_fig4d.png"
 fig.savefig(out, dpi=130)
 print(f"\n저장: {out}")

@@ -7,7 +7,8 @@
 ## 무엇인가
 
 공개 데이터로 하는 바이오컴퓨팅 개인 실험 저장소. 웻랩 없이 노트북만으로 한다.
-실험마다 폴더 하나(`01_Synapse-STA/` …), 실험끼리 공유하는 코드는 `common/`.
+실험마다 폴더 하나(`01_Synapse-STA/` …). 실험끼리 공유하는 것은 루트에 둔다: 코드 `common/`, 원본 데이터 `data/`, 실험을 넘는 조사 문서 `docs/`, 논문 `00_papers/`(주제별 폴더 + `논문목록_랩별정리.md`).
+실험 폴더 구조(번호 접두사 없음): 문서 6종(README·BRIEF·STATE·WORKLOG·CONCEPTS·FIGURES) + 마일스톤 코드 `m0/`, `m1/` … + 그림은 모두 `figures/`에 `mN_` 접두사로 + 그 실험만의 문서 `docs/` + 그 실험에서만 쓰는 논문 `papers/`(PDF는 한 곳에만).
 진행 중인 실험: **02_ResorvoirComputing** (Tohoku 배양 뉴런 반응으로 음성 조건 분류). **01_Synapse-STA**는 2026-11-13 마무리.
 
 ## 문서 지도
@@ -16,7 +17,7 @@
 |---|---|---|
 | `<실험>/STATE.md` | 현재 상태 (덮어씀) | **세션 시작 시 항상** |
 | `<실험>/BRIEF.md` | 질문·가설·판정 기준·마일스톤. **실험 시작 후 고치지 않음** | 결과를 해석할 때, 범위가 헷갈릴 때 |
-| `<실험>/BACKLOG.md` | 할 일·비범위 | 다음 작업 정할 때 |
+| `<실험>/BACKLOG.md` | 할 일·비범위 (02에는 없음: 비범위는 BRIEF, 후속 후보는 `docs/EXPERIMENT_PLAN.md` 10절) | 다음 작업 정할 때 |
 | `<실험>/WORKLOG.md` | 실험 일지 (최신이 위, 추가만) | 과거 결정 이유를 찾을 때 |
 | `<실험>/CONCEPTS.md` | 개념 노트 (예측 vs 실제) | 단계가 끝날 때마다 추가 |
 | `<실험>/FIGURES.md` | 이해를 도운 그림과 설명 | 설명용 그림을 만들 때마다 추가 |
@@ -26,7 +27,7 @@
 ## 절대 규칙
 
 - **원본 데이터·논문 PDF·개인 노트는 커밋하지 않는다.** `.gitignore`는 허용 목록 방식이다. 새 최상위 폴더를 올리려면 `.gitignore`에 직접 꺼내야 한다.
-- **데이터 경로는 하드코딩하지 않는다.** 환경변수 `BIOCOMP_DATA_DIR`, 없으면 `<저장소>/dataverse_files`.
+- **데이터 경로는 하드코딩하지 않는다.** 공용 데이터 폴더는 환경변수 `BIOCOMP_DATA_DIR`, 없으면 `<저장소>/data`. 그 아래 `harvard_dataverse/`(실험 1), `tohoku/`(실험 2), `zenodo_mnist/`, `zenodo_organoid/`. 로더는 `common/data.py`, `common/tohoku.py`.
 - **BRIEF의 판정 기준은 결과를 보기 전에 정한 것이다.** 결과에 맞춰 바꾸지 않는다. 바꿔야 하면 WORKLOG에 이유를 남기고 사용자에게 묻는다.
 - **스코프 방어:** BACKLOG의 비범위에 해당하는 작업은 시작 전에 "비범위인데 진행할까요?"라고 묻는다.
 - **Python:** `~/.venvs/biocomp` 가상환경 (`requirements.txt`).
