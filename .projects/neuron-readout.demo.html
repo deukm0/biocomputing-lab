@@ -11,7 +11,7 @@
      조작은 소리 버튼 하나뿐이다: 누르면 두 읽기 방법의 판정이 함께 나오고, 같은 소리를 다시 누르면 다음 녹음. -->
 <style>
   :root { --bg:#e9dfc6; --ink:#24231f; --muted:#5f5d55; --faint:#6e6960; --olive:#68604d; --paper:#fbfaf6;
-    --f0:#b5653f; --f1:#e6a23c; --m0:#3f6584; --m1:#5f9fd6; --yes:#4f8a5b; --no:#b04a43; }
+    --yes:#4f8a5b; --no:#c0524a; }
   * { box-sizing:border-box; }
   html, body { margin:0; height:100%; }
   body { background:var(--bg); color:var(--ink); font:14px/1.5 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
@@ -26,7 +26,6 @@
   button:active { transform:translateY(1px); }
   button[aria-pressed="true"] { background:var(--ink); color:#fff; }
   button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
-  .dot { width:10px; height:10px; border-radius:50%; flex:none; }
   .card { background:var(--paper); border-radius:16px; padding:12px; box-shadow:0 2px 0 rgba(68,63,49,.12); display:flex; flex-direction:column; gap:10px; }
   .head { display:flex; justify-content:space-between; font-size:12px; color:var(--faint); }
   .head b { color:var(--ink); font-weight:600; }
@@ -54,21 +53,20 @@
     <div class="method" id="mA"></div>
     <div class="method" id="mC"></div>
   </div>
-  <div class="legend">칸 색 = 접시가 고른 소리 · × = 틀림 · 같은 소리를 다시 누르면 다음 녹음</div>
+  <div class="legend"><b class="yes">초록</b> = 맞힘 · <b class="no">빨강 ×</b> = 틀림 · 같은 소리를 다시 누르면 다음 녹음</div>
   <div class="note">실험에서 저장한 실제 예측(녹음 40개 × 접시 16개) · 뉴런 반응은 라이선스상 싣지 않음</div>
 </div>
 <script>
   // 조건 순서: 여성 zero, 여성 one, 남성 zero, 남성 one. 각 조건 녹음 1~10, 칸마다 접시 16개의 예측(0~3).
   const P = {"A":["1000000011000001","1001000200110000","3000100000000010","0000010000000000","0000100000110001","0000100002100211","2200000200020100","2100101000000002","0000100002012011","0020020030010013","1310011111000201","1110011110011000","1001101111001101","3101001111010101","3111111110101111","1311110111201110","3010011111331102","1111111113321111","3311111111131131","1120011111132110","1211122220202231","2223222231232102","3222222322322221","3221222232232222","3223322232301222","2232323232222233","3233322222232232","2223232322322222","2222322233122222","0132323323232232","1321132222203332","0132233333322323","3332332332323333","2332333223333333","3322332333333333","1332233332331333","2333222333233333","0323333333333333","2333333333333333","3332233323333333"],"C":["0000000000000201","0001100000110000","0001100000100000","0000000000010000","0000000000000000","0000101000100000","2200000020000100","2000100000000000","0000000000000012","0000021002010010","1311011111101111","1111110111011000","1110011111131111","1111001111011111","1111011111001111","1111111111111111","1110110111101111","1111130111101101","0311111110101121","1213211111031111","0223222213232032","3322322230222222","2222222222322223","2223222222232222","2223322222323222","2222222222222232","2233222202332222","3223222220222222","2223022222222222","2222222233222222","1333233332333333","0123232233333323","3233232332333333","1333233233333333","3232332333233323","3232323331333333","3333223333223333","3322233333333333","2333233333233333","2322233333333333"]};
   const NAMES = ["여성 zero", "여성 one", "남성 zero", "남성 one"];
-  const COLORS = ["var(--f0)", "var(--f1)", "var(--m0)", "var(--m1)"];
   const METHODS = [["A", "mA", "10초 평균으로 읽기"], ["C", "mC", "프레임별로 읽기"]];
   const rep = [0, 0, 0, 0];             // 조건마다 지금까지 보여 준 녹음 번호
   let cond = -1, timers = [];
   const $ = (id) => document.getElementById(id);
 
   $("sounds").innerHTML = NAMES.map((n, i) =>
-    `<button type="button" data-c="${i}" aria-pressed="false"><span class="dot" style="background:${COLORS[i]}"></span>${n}</button>`).join("");
+    `<button type="button" data-c="${i}" aria-pressed="false">${n}</button>`).join("");
   for (const [, id, label] of METHODS)
     $(id).innerHTML = `<div class="mline"><span>${label}</span><strong class="wait">—</strong></div><div class="grid">${'<div class="cell"></div>'.repeat(16)}</div>`;
 
@@ -84,7 +82,7 @@
       cells.forEach((el) => { el.style.background = ""; el.className = "cell"; });
       out.textContent = "판정 중…"; out.className = "wait";
       preds.forEach((p, i) => timers.push(setTimeout(() => {
-        cells[i].style.background = COLORS[p];
+        cells[i].style.background = p === c ? "var(--yes)" : "var(--no)";
         if (p !== c) cells[i].classList.add("miss");
       }, 40 + i * 35)));
       const ok = preds.filter((p) => p === c).length;
