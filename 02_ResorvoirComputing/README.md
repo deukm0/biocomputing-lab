@@ -96,12 +96,13 @@
 ## 먼저 볼 문서
 
 - **[정리 보고서 (PDF)](docs/report/report.pdf)**: 이것 하나만 보면 실험 전체를 알 수 있게 썼다. 본문 4쪽에 부록(용어 정리, 모든 방법의 결과와 혼동 행렬)이 붙어 있다. 원본은 `docs/report/report.tex`이고, `tectonic report.tex`로 빌드한다.
+- [프로젝트 허브 페이지](https://deukm0-project-hub.vercel.app/projects/neuron-readout): 결과 세 가지를 그림 타일로 요약했고, 저장한 실제 예측을 다시 보여 주는 4분류 데모가 있다(데모 원본은 `../.projects/neuron-readout.demo.html`).
 - [현재 상태](STATE.md)와 [작업 기록](WORKLOG.md), [개념 노트](CONCEPTS.md)
 - [BRIEF](BRIEF.md): 기본 실험의 질문·방법·사용자 예측·판정 기준 (2026-12-02 확정, 결과 전)
 - [실험계획서](docs/EXPERIMENT_PLAN.md): 4분류, 같은 화자·화자 전환 2분류, 시간 요약. 8·10절에 후속 실험 후보(배양 간 헤드 이식 등 15개)를 모았다. 분할·방법·판정 기준은 BRIEF가 우선한다.
 - [데이터 사전 점검](docs/TOHOKU_DATA_AUDIT.md): 파일 구조, 자극·반응과 자료의 한계.
 - [공개 데이터·코드 점검](../docs/PUBLIC_DATA_SURVEY.md): pretrained 뉴런망을 만들 공개 재료가 있는지, 검색 경로와 후보 표.
-- [그림 설명](FIGURES.md)과 `figures/`: 네 조건의 반응 예시, M2·M3 정확도·혼동 행렬·조건 간 상관.
+- [그림 설명](FIGURES.md)과 `figures/`: M2·M3 정확도·혼동 행렬, 보고서 요약·부록 그림. 네 조건의 반응 예시와 조건 간 상관은 라이선스 때문에 로컬에만 있다.
 
 ## 폴더 구성
 
