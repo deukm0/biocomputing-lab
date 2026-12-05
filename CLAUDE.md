@@ -9,7 +9,7 @@
 공개 데이터로 하는 바이오컴퓨팅 개인 실험 저장소. 웻랩 없이 노트북만으로 한다.
 실험마다 폴더 하나(`01_Synapse-STA/` …). 실험끼리 공유하는 것은 루트에 둔다: 코드 `common/`, 원본 데이터 `data/`, 실험을 넘는 조사 문서 `docs/`, 논문 `00_papers/`(주제별 폴더 + `논문목록_랩별정리.md`).
 실험 폴더 구조(번호 접두사 없음): 문서 6종(README·BRIEF·STATE·WORKLOG·CONCEPTS·FIGURES) + 마일스톤 코드 `m0/`, `m1/` … + 그림은 모두 `figures/`에 `mN_` 접두사로 + 그 실험만의 문서 `docs/` + 그 실험에서만 쓰는 논문 `papers/`(PDF는 한 곳에만).
-진행 중인 실험: **02_ResorvoirComputing** (Tohoku 배양 뉴런 반응으로 음성 조건 분류). **01_Synapse-STA**는 2026-11-13 마무리.
+진행 중인 실험: 없음 (다음 실험 미정). **02_ResorvoirComputing**(Tohoku 배양 뉴런 반응으로 음성 조건 분류)은 2026-12-05, **01_Synapse-STA**는 2026-11-13 마무리.
 
 ## 문서 지도
 

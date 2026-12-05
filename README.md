@@ -7,7 +7,7 @@
 | 폴더 | 질문 | 상태 |
 |---|---|---|
 | [01_Synapse-STA](01_Synapse-STA/) | 세포 내 기록에서 시냅스 연결을 어떻게 판정하나? (하버드 iMEA 논문 STA 템플릿 매칭 재현) | 완료 (2026-11-12) |
-| [02_ResorvoirComputing](02_ResorvoirComputing/) | 기록된 배양 뉴런 반응에 선형 리드아웃만 붙여 음성 조건(화자·숫자)을 구분할 수 있나? (Tohoku 데이터) | 진행 중 (M3까지 완료, README 정리 남음) |
+| [02_ResorvoirComputing](02_ResorvoirComputing/) | 기록된 배양 뉴런 반응에 선형 리드아웃만 붙여 음성 조건(화자·숫자)을 구분할 수 있나? (Tohoku 데이터) | 완료 (2026-12-05) |
 
 ## 실행
 

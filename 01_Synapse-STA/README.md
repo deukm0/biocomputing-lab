@@ -2,6 +2,8 @@
 
 하버드 iMEA 논문(Wang et al., *Nat. Biomed. Eng.* 2025)은 4,096개 전극의 세포 내 기록에서 시냅스 연결 71,127개를 판정했다. 그 방법을 공개 데이터로 다시 해 본다. 웻랩 없이 노트북만 썼다.
 
+**한눈에 보기:** [정리 보고서 (PDF)](docs/report/report.pdf). 재현 중심의 본문 5쪽과 부록(용어 정리, 단계별 그림, 추가 분석)으로, 이것 하나만 봐도 실험 전체를 알 수 있게 썼다(2026-12-05 작성, 원본 `docs/report/report.tex`, `tectonic report.tex`로 빌드).
+
 ## 질문
 
 처음 해 보는 생물 분야를 논문 재현으로 이해하고, 공개 데이터로 직접 구현한 뒤, 그 방법에 틈이나 개선점이 있는지 찾는다. 판정 기준은 결과를 보기 전에 [BRIEF.md](BRIEF.md)에 적어 두었다.
@@ -35,7 +37,7 @@
 | `01_Synapse-STA/m0`~`m4` | 마일스톤별 실험 스크립트와 결과 표 | 이 저장소에서 작성 |
 | `01_Synapse-STA/gap2` | 추가 분석: 논문과 어긋난 부분(Fig6a 원신호·가짜 STA·판정 규칙 효과) | 이 저장소에서 작성 |
 
-그 밖의 폴더: `figures/`는 모든 그림(`m0_`~`m4_`, `gap2_`로 시작), `docs/`는 실험 1 전달노트(개인 노트, 커밋 안 함), `papers/`는 논문 보충자료 PDF(커밋 안 함). 원본 데이터는 저장소 루트의 `data/harvard_dataverse/`에 둔다([DATA.md](../DATA.md)).
+그 밖의 폴더: `figures/`는 모든 그림(`m0_`~`m4_`, `gap2_`로 시작), `docs/`는 정리 보고서(`report/`, 커밋함)와 실험 1 전달노트(개인 노트, 커밋 안 함), `papers/`는 논문 보충자료 PDF(커밋 안 함). 원본 데이터는 저장소 루트의 `data/harvard_dataverse/`에 둔다([DATA.md](../DATA.md)).
 
 - **옮긴 코드의 권리:** 원본 저장소([JunWISN/CNEA_Intracellular_Shared](https://github.com/JunWISN/CNEA_Intracellular_Shared))에는 라이선스가 명시되어 있지 않다. 위 두 파일의 원 저작권은 원저자에게 있고, 논문 결과를 재현·검증하려는 목적으로만 옮겼다. 원저자가 요청하면 삭제한다.
 - **AI 활용:** 코드는 AI 코딩 도구(Claude Code)로 작성했다. 단계마다 무엇을 확인할지, 결과를 보기 전의 판정 기준([BRIEF.md](BRIEF.md)), 결과 해석과 논문과의 비교는 내가 정했다. 내가 낸 가설은 문서에 [내 아이디어]로 표시했다. 커밋마다 `Co-Authored-By: Claude`가 붙어 있다.

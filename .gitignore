@@ -24,15 +24,24 @@ __pycache__/
 .env
 # 개인 노트
 /docs/개인실험_전체정리.md
-/01_Synapse-STA/docs/
+/01_Synapse-STA/docs/*
+!/01_Synapse-STA/docs/report/
+!/01_Synapse-STA/docs/report/report.pdf
 # 실험별 논문 (이 실험에서만 쓰는 것. 공통 논문은 00_papers/)
 /*/papers/
 # 01: 논문 그림 일부가 들어간 그림 (나머지 01 그림은 CC0 데이터로 만들어 커밋한다)
 /01_Synapse-STA/figures/m2_row_assign.png
 # 01: 원신호 캐시 (원본 데이터 사본)
 /01_Synapse-STA/gap2/.cache/
-# 02: Tohoku 데이터(CC BY-NC-ND)로 만든 그림은 권리 확인 전 로컬 보관
-/02_ResorvoirComputing/figures/
+# 02: Tohoku 데이터(CC BY-NC-ND)로 만든 그림. 반응을 직접 그리거나 반응에서 계산한 그림(예시·조건 간 상관)은 변경물이라 로컬 보관
+/02_ResorvoirComputing/figures/*
+# 결과 그림(정확도·혼동 행렬)은 반응 데이터가 없는 분석 결과라 올린다 (2026-12-05 사용자 결정)
+!/02_ResorvoirComputing/figures/m2_*_accuracy.png
+!/02_ResorvoirComputing/figures/m2_*_confusion.png
+!/02_ResorvoirComputing/figures/m2_summary_overview.*
+!/02_ResorvoirComputing/figures/m2_appx_*
+# 02: 정리 보고서(결과 수치·결과 그림만 포함)
+!/02_ResorvoirComputing/docs/report/report.pdf
 # 02: 계산 중간 저장(이어하기용)과 진행 로그
 /02_ResorvoirComputing/m2/results/parts/
 /02_ResorvoirComputing/m2/results/*.log

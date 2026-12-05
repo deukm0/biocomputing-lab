@@ -1,0 +1,326 @@
+% 실험 1 정리 보고서. 빌드: cd 01_Synapse-STA/docs/report && tectonic report.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{kotex}
+\setmainhangulfont{Nanum Myeongjo}[BoldFont=NanumMyeongjoExtraBold]
+\setsanshangulfont{Nanum Gothic}[BoldFont=NanumGothic ExtraBold]
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{float,graphicx,booktabs,array,caption,tikz,hyperref,enumitem}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing}
+\captionsetup{labelfont=bf,font=small,labelsep=colon}
+\AtBeginDocument{\renewcommand{\figurename}{Figure}\renewcommand{\tablename}{Table}\renewcommand{\refname}{참고문헌}}
+\hypersetup{colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black}
+\setlist{nosep,leftmargin=1.4em}
+\linespread{1.15}
+\graphicspath{{../../figures/}}
+\newcommand{\lead}[1]{\textbf{#1}}
+
+\title{\textbf{4,096전극 세포 내 기록의 시냅스 연결 판정 재현:\\STA 템플릿 매칭}}
+\author{이득모 \\ {\small 바이오컴퓨팅 개인 실험 1} \\ {\small 공개 데이터: Wang et al., Nat.\ Biomed.\ Eng.\ 2025 (하버드 함돈희 랩)}}
+\date{2026년 11월}
+
+\begin{document}
+\maketitle
+
+\section*{초록}
+Wang 등은 미세 구멍 전극 4,096개로 배양 뉴런 수천 개의 세포 내 전압을 동시에 기록하고, 시냅스 연결 71,127개를 판정했다. 판정에는 STA 템플릿 매칭을 썼다. 출발 뉴런이 스파이크를 낼 때마다 도착 뉴런의 전압을 잘라 평균(STA)을 내고, 그 모양을 연결 종류별 템플릿 네 개와 비교하는 방법이다. 처음 접하는 분야를 이해하기 위해, 이 판정 절차를 공개된 그림 원자료와 논문 코드로 다시 구현하고 논문 결과와 비교했다. 단계마다 성공 기준은 결과를 보기 전에 정했다.
+
+판정 단계는 재현됐다. 논문이 출발 뉴런 하나에 대해 판정한 연결 23개를 종류까지 모두 맞혔고(23/23, 정밀도 100\%), 상관계수도 소수점 둘째 자리까지 일치했다. 다른 접시를 대조군으로 쓴 거짓양성 지표의 평균도 논문 값과 반올림까지 같았다(640칸 일치). 그 앞의 스파이크 검출과 STA 생성 단계는, 공개된 원신호가 5--8초뿐이라 판정에 필요한 양에 미치지 못해 검증하지 못했다. 재현 과정에서 공개 그림과 코드의 차이 등 재현에 필요한 세부를 함께 정리했다.
+
+\section{서론}
+\lead{동기.} 뉴런망을 계산 장치로 쓰려면, 먼저 어떤 뉴런이 어떤 뉴런에 신호를 보내는지(시냅스 연결)를 알아야 한다. 연결 지도는 뉴런망의 배선도에 해당한다. Wang 등~\cite{wang}은 세포 안의 작은 전압 변화까지 4,096곳에서 동시에 기록하는 전극 칩을 만들고, 약 1,677만 개의 가능한 뉴런 쌍 중 71,127개를 연결로 판정했다. 바이오컴퓨팅에 관심을 두고 처음 공부를 시작하면서, 이 분야의 핵심 측정과 분석을 이해하는 가장 확실한 방법으로 이 논문의 분석을 직접 재현하기로 했다.
+
+\lead{연구 질문.} 공개 데이터와 코드만으로 논문의 연결 판정을 다시 구현하면 같은 결과가 나오는가? 재현되지 않는 단계가 있다면, 그 이유는 무엇인가?
+
+\lead{수행 방식.} 웻랩 없이 노트북으로 공개 데이터만 다시 분석했다. 단계마다 성공 기준과 예측은 결과를 보기 전에 문서로 고정했다. 코드는 AI 코딩 도구(Claude Code)와 함께 작성했으며, 무엇을 확인할지, 판정 기준, 예측, 결과 해석과 논문과의 비교는 저자가 정했다. 생물학·분석 용어는 부록~\ref{app:terms}에 정리했다.
+
+\lead{범위.} 공개된 것은 논문 그림의 원자료뿐이고, 몇 분 단위의 긴 원신호는 없다. 그래서 학습 기반 연결 판정과 연결망 분석은 범위 밖에 두었다.
+
+\section{데이터 및 방법}
+\subsection{데이터}
+Harvard Dataverse~\cite{dataverse}의 그림 원자료(CC0 1.0)와 논문 저장소~\cite{code}의 판정 코드(\texttt{CNEALib\_Mapping.py})를 썼다. 주로 쓴 파일은 다음과 같다.
+\begin{itemize}
+  \item \textbf{Fig4a:} 연결 종류별 템플릿 4개
+  \item \textbf{Fig4c:} 출발 뉴런(픽셀) 하나에 대해 나머지 4,095개 픽셀로 만든 STA
+  \item \textbf{Fig4d:} 연결 종류별 예시 뉴런 쌍의 전압 기록 5--8초
+  \item \textbf{Fig4g:} 최종 연결 목록
+  \item \textbf{ED Fig2e:} 대조 접시별 거짓양성 지표 표
+\end{itemize}
+전압은 초당 약 9,415번 측정된다(1샘플 $\approx$ 0.106\,ms).
+
+\subsection{판정 절차}
+판정은 네 단계다(Figure~\ref{fig:pipe}).
+\begin{enumerate}
+  \item 출발 뉴런의 전압에서 스파이크 시점을 찾는다.
+  \item 스파이크마다 도착 뉴런의 전압을 75\,ms(스파이크 전 25\,ms, 후 50\,ms) 잘라 평균해 STA를 만든다. 도착 신호가 크게 튄 구간은 평균에서 뺀다(창 제외 규칙).
+  \item STA를 0--1로 정규화해 템플릿 네 개(EPSP, IPSP, AP, AP+EPSP)와 피어슨 상관계수(PCC)를 잰다. 연결마다 신호가 도착하는 시간(지연)이 다르므로, AP를 뺀 템플릿은 정해진 범위 안에서 STA의 꼭대기(또는 바닥)로 옮겨 비교한다.
+  \item 가장 높은 PCC가 임계값 $\theta$(0.80, IPSP만 0.89)를 넘으면 그 종류의 연결로 판정한다.
+\end{enumerate}
+판정이 얼마나 우연히 나오는지는, 서로 연결될 수 없는 다른 접시의 신호로 같은 계산을 해서 추정한다.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm, box/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=10mm, inner sep=4pt}, ar/.style={-{Stealth[length=2mm]}}]
+\node[box, fill=gray!12] (a) {\textcircled{\scriptsize 1} 출발 스파이크\\검출};
+\node[box, fill=gray!12, right=of a] (b) {\textcircled{\scriptsize 2} STA 만들기\\{\footnotesize 창 제외 규칙}};
+\node[box, fill=blue!10, right=of b] (c) {\textcircled{\scriptsize 3} 템플릿 4개와\\PCC 비교};
+\node[box, fill=blue!10, right=of c] (d) {\textcircled{\scriptsize 4} $\theta$를 넘으면\\연결·종류 판정};
+\node[box, fill=blue!10, right=of d] (e) {대조 접시로\\거짓양성 추정};
+\draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (c)--(d); \draw[ar] (d)--(e);
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}] ([yshift=-2mm]a.south west) -- node[below=4pt, font=\footnotesize] {공개 원신호가 짧아 검증 못 함 (M3)} ([yshift=-2mm]b.south east);
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}] ([yshift=-2mm]c.south west) -- node[below=4pt, font=\footnotesize] {재현 23/23 (M2)} ([yshift=-2mm]d.south east);
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}] ([yshift=-2mm]e.south west) -- node[below=4pt, font=\footnotesize] {평균 재현 (M4)} ([yshift=-2mm]e.south east);
+\end{tikzpicture}
+\caption{STA 템플릿 매칭의 단계와 이 실험의 재현 범위. 파란 단계는 논문 결과와 일치했고, 회색 단계는 공개 데이터로 검증할 수 없었다.}
+\label{fig:pipe}
+\end{figure}
+
+\subsection{단계와 사전 기준}
+마일스톤마다 성공 기준을 결과를 보기 전에 정했다(Table~\ref{tab:criteria}). M2에서는 단순 일치율을 쓰지 않았다. 연결이 1\% 미만이라, 전부 ``연결 없음''이라고만 해도 99\%가 나오기 때문이다.
+
+\begin{table}[H]
+\centering\small
+\caption{마일스톤과 결과 전에 정한 기준.}
+\label{tab:criteria}
+\begin{tabular}{l p{0.38\linewidth} p{0.44\linewidth}}
+\toprule
+단계 & 할 일 & 사전 기준 \\
+\midrule
+M1 & 논문 코드 함수로 템플릿 4개 재생성 & Fig4a와 소수점 오차 수준으로 같음 \\
+M2 & 출발 픽셀 하나의 STA 4,095개 판정 & 논문 판정 대비 재현율·정밀도 모두 95\% 이상 \\
+M3 & 전압 기록 $\to$ 스파이크 검출 $\to$ STA $\to$ 판정 & 기록이 짧아 성공/실패가 아니라 절차 검증으로 봄 \\
+M4 & 다른 접시 대조군으로 거짓양성 지표 재계산 & 평균 4개가 반올림까지 일치. 견고성: 대조 접시 하나라도 10\% 초과면 ``불확실 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{결과}
+\subsection{템플릿 재생성 (M1)}
+\lead{네 템플릿 중 세 개(EPSP, IPSP, AP+EPSP)는 Fig4a와 오차 $5\times10^{-7}$로 일치했다.} AP 템플릿은 그림에서는 스파이크 뒤 +3.6\,ms에, 판정 코드에서는 0\,ms에 꼭대기가 있었다(Figure~\ref{fig:m1}). Fig4g의 AP 연결 3,008개는 STA 꼭대기가 코드 쪽 위치에 몰려 있었다(67\%가 $\pm$5샘플 안). 따라서 실제 판정에는 코드의 템플릿이 쓰였고, AP 연결의 정의(``동시'')와도 맞는다. 이후 재현에는 코드 템플릿을 썼다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{m1_templates_vs_code.png}
+\caption{Fig4a 템플릿(회색)과 논문 코드로 다시 만든 템플릿(빨간 점선). 세 개는 겹치고, AP만 꼭대기 위치가 다르다.}
+\label{fig:m1}
+\end{figure}
+
+\subsection{판정 재현 (M2)}
+보충자료(SI Fig 11)에서 Fig4c의 출발 픽셀이 5106임을 확인하고, 같은 STA에 대한 논문 판정 23개(EPSP 12, AP+EPSP 5, IPSP 6, AP 0)를 정답으로 삼았다(판정 실행 전 결정).
+
+\lead{논문 판정 23개를 종류까지 모두 맞혔고, 논문에 없는 연결은 하나도 찾지 않았다}(Table~\ref{tab:m2}). PCC도 소수점 둘째 자리까지 일치했다. 대조 실험으로, 그림의 AP 템플릿을 쓰면 정밀도가 92\%로 떨어졌고, 템플릿 정렬을 끄면 23개 중 7개만 찾았다. 연결마다 지연이 달라, 모양이 같아도 위치가 어긋나기 때문이다.
+
+\begin{table}[H]
+\centering\small
+\caption{출발 픽셀 5106의 STA 4,095개 판정 결과(정답 23개). 재현율은 정답 중 찾은 비율, 정밀도는 찾은 것 중 정답의 비율이다.}
+\label{tab:m2}
+\begin{tabular}{l r r r r r}
+\toprule
+조건 & 판정 수 & 맞춤 & 종류 일치 & 재현율 & 정밀도 \\
+\midrule
+\textbf{코드 AP 템플릿(논문 설정)} & \textbf{23} & \textbf{23} & \textbf{23} & \textbf{100\%} & \textbf{100\%} \\
+그림 AP 템플릿 & 25 & 23 & 22 & 100\% & 92\% \\
+정렬 끔 & 7 & 7 & 6 & 30\% & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lead{임계값의 역할.} 네 종류에 같은 임계값을 쓰면 0.70에서 103개, 0.80에서 54개, 0.90에서 12개가 연결로 판정된다(Figure~\ref{fig:m2}). IPSP도 0.80으로 두면 IPSP가 6개에서 37개로 는다. IPSP 템플릿이 잡음과 쉽게 닮기 때문이며, 논문이 IPSP에만 더 높은 임계값(0.89)을 쓴 이유로 보인다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{m2_threshold_curve.png}
+\caption{5106의 판정 결과. 왼쪽부터 종류별 개수, 칩 위 위치(★ = 출발), 임계값별 연결 수(네 종류에 같은 임계값, 로그 눈금; 점선은 정렬 끔).}
+\label{fig:m2}
+\end{figure}
+
+\subsection{전압 기록에서 직접 판정 (M3)}
+M2는 논문이 만든 STA에서 출발했다. M3에서는 그 앞 단계까지, 곧 전압 기록에서 스파이크를 찾고 STA를 만드는 과정을 공개 코드의 규칙대로 진행했다. 공개된 기록은 Fig4d의 예시 네 쌍, 각 5--8초뿐이다.
+
+\lead{네 쌍 모두 짧은 기록으로는 판정에 필요한 양에 미치지 못했다.}
+\begin{itemize}
+  \item \textbf{AP, AP+EPSP 쌍:} 창 제외 규칙과 스파이크 모양 규칙에 걸려, 평균할 구간이 남지 않았다.
+  \item \textbf{EPSP, IPSP 쌍:} STA를 만들 수는 있었지만 평균한 구간이 14--29개뿐이었다. 논문은 20분 기록에서 최대 500개를 쓴다. 판정은 둘 다 ``연결 아님''이었고(EPSP PCC 0.36, IPSP $-$0.10), 무작위 시점으로 만든 STA도 PCC가 0.72--0.76까지 나와 이 값들은 우연 범위다(Figure~\ref{fig:m3}).
+\end{itemize}
+즉 M3의 결과는 논문 판정과 다르다는 뜻이 아니라, 공개된 예시 기록이 판정용이 아닌 그림용이라 이 단계는 검증할 수 없다는 뜻이다. 실제로 Fig4d는 원신호가 아니라 보기 좋게 다듬은(10샘플 이동평균) 신호였다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{m3_judge_fig4d.png}
+\caption{Fig4d 기록으로 직접 만든 STA(검정, 0--1 정규화)와 비교한 템플릿(빨강). 평균한 구간이 적어 잡음이 크다. AP와 AP+EPSP 쌍은 평균할 구간이 남지 않아 생략했다.}
+\label{fig:m3}
+\end{figure}
+
+\subsection{거짓양성 지표 재현 (M4)}
+논문은 서로 다른 접시(배양)의 뉴런끼리는 연결될 수 없다는 점을 이용해 거짓양성을 추정한다. 다른 접시의 도착 신호로 같은 판정을 하고, 임계값을 넘는 쌍의 수를 실제 접시에서 넘은 쌍의 수로 나눈다. 비유하면 다른 학교 학생끼리 친한 정도를 재 보고, 친구일 수 없는데도 기준을 넘는 쌍이 얼마나 나오는지 보는 것이다.
+
+\lead{공개된 상관값으로 다시 계산한 평균은 논문 값과 반올림까지 같았다}: EPSP 5.7, AP 0.3, AP+EPSP 1.3, IPSP 9.5\%. ED Fig2e의 640칸이 모두 일치했다. 대조 접시를 하나씩 보면 값이 접시마다 달랐는데, 특히 IPSP는 0--48.6\%로 넓게 퍼졌다(Figure~\ref{fig:m4}). EPSP는 2개, IPSP는 3개 접시가 논문의 기준(10\% 이하)을 넘어, 사전 기준에 따라 견고성은 ``불확실로 판정했다. 평균은 정확히 재현되지만, 대조 접시를 하나만 쓰면 결과가 크게 달라질 수 있다는 뜻이다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{m4_fp_rate.png}
+\caption{종류별 거짓양성 지표와 임계값. 검정은 대조 접시 10개의 평균, 회색은 대조 접시 하나씩이다. 주황은 논문 임계값(파란 점선)에서 10\%(빨간 점선)를 넘은 접시다.}
+\label{fig:m4}
+\end{figure}
+
+\subsection{사전 예측과 비교}
+\begin{table}[H]
+\centering\small
+\caption{결과 전에 적은 예측과 실제.}
+\begin{tabular}{p{0.44\linewidth} p{0.28\linewidth} p{0.16\linewidth}}
+\toprule
+예측 & 실제 & 평가 \\
+\midrule
+M2: 논문 판정 23개 중 22개 이상 맞힌다 & 23/23 & 맞음 \\
+M2: 임계값 0.90이면 12개 & 12개 & 맞음 \\
+M2: 임계값 0.70이면 50--60개 & 103개 & 방향만 맞음 \\
+M3: 일부만 맞고, IPSP가 먼저 실패한다(기록이 짧아 잡음이 덜 줄어서) & 네 쌍 모두 판정 불가 수준 & 근거 방향 맞음 \\
+M4: 논문식 지표는 100\%를 넘을 수 있고, IPSP일 것 & IPSP 한 접시, $\theta$ 0.80에서 280\% & 맞음 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{재현하며 확인한 점}
+공개 자료만으로 재현할 때 필요했던 세부를 정리한다. 모두 논문의 결론을 바꾸는 것은 아니며, 같은 분석을 다시 하려는 사람에게 필요한 정보다.
+\begin{itemize}
+  \item \textbf{템플릿:} 판정에는 그림(Fig4a)이 아니라 코드의 AP 템플릿을 써야 같은 결과가 나온다.
+  \item \textbf{IPSP 임계값 0.89:} 공개 코드의 기본값은 하나(0.80)이고, 0.89는 보충자료 그림 설명에 있다.
+  \item \textbf{출발 픽셀:} Fig4c의 출발 픽셀(5106)은 보충자료에서 확인할 수 있고, 공개된 연결 목록에는 없다.
+  \item \textbf{Fig4d 기록:} 그림용으로 다듬은 신호라, 스파이크 검출 단계를 재현하는 데는 쓸 수 없다.
+  \item \textbf{거짓양성 지표의 정의:} 교과서의 거짓양성률(FPR)이나 거짓발견율(FDR)과 달리, 분자와 분모를 서로 다른 접시에서 센다. 그래서 값이 100\%를 넘을 수 있고, 해석할 때 정의를 함께 봐야 한다.
+\end{itemize}
+재현 중 창 제외 규칙이 STA 모양에 미치는 영향을 추가로 살펴본 결과는 부록~\ref{app:extra}에 따로 정리했다.
+
+\section{한계와 다음 질문}
+\lead{스파이크 검출과 STA 생성 단계는 검증하지 못했다.} 판정 단계(③·④)는 M2에서 논문 판정을 23/23 재현해 검증됐다. 그러나 ①·②단계는 M3에서 코드에 쓰인 규칙대로 진행만 했다. 논문이 찾은 스파이크 시점이 공개되지 않아 맞춰 볼 정답이 없었다.
+
+\lead{같은 접시 안의 시간 섞기 대조군을 하지 못했다.} 도착 신호를 시간축으로 밀어 출발 스파이크와의 인과를 끊고 판정해 보는 검사다. 출발·도착 짝이 있는 긴 원신호가 공개되지 않아(Fig4d의 5--8초뿐), 다른 접시 대조군만 했다.
+
+\lead{재현은 출발 뉴런 하나에 대한 것이다.} 23/23은 논문 전체의 재현율이 아니라, 판정이 공개된 출발 픽셀 하나의 결과다.
+
+\lead{다음 질문.}
+\begin{itemize}
+  \item STA 창을 길게 잘라 오면(예: $-$50 \textasciitilde{} +100\,ms) 늦게 오는 반응도 잡을 수 있을까?
+  \item 라벨 없이 STA를 군집화하면 템플릿 네 종류 외의 모양이 나올까?
+\end{itemize}
+
+\section{결론}
+STA 템플릿 매칭의 판정 단계는 공개 코드와 데이터로 정확히 재현된다(23/23, 상관계수와 거짓양성 지표 평균까지 일치). 판정 앞의 스파이크 검출과 STA 생성 단계는 공개된 기록이 짧아 검증하지 못했다. 이 재현을 통해 세포 내 기록, 시냅스 반응의 종류, 평균으로 잡음을 줄이는 원리, 대조군으로 거짓양성을 추정하는 방법을 직접 구현하며 익혔다.
+
+\vspace{0.5em}
+{\small \noindent\textbf{재현.} 코드와 결과 표는 저장소 \texttt{01\_Synapse-STA/}에 있다(\texttt{m0/}--\texttt{m4/}, \texttt{gap2/}). 결과 전에 고정한 계획과 기준은 \texttt{BRIEF.md}, 논문 코드에서 확인한 설정값은 \texttt{METHOD.md}에 있다. 원본 데이터는 CC0 1.0이며, 용량 때문에 저장소에는 포함하지 않았다.}
+
+\begin{thebibliography}{9}\small
+\bibitem{wang} Wang \textit{et al.}, ``Synaptic connectivity mapping among thousands of neurons via parallelized intracellular recording with a microhole electrode array,'' \textit{Nature Biomedical Engineering}, 2025. \href{https://doi.org/10.1038/s41551-025-01352-5}{doi:10.1038/s41551-025-01352-5}
+\bibitem{dataverse} 원 연구의 그림 원자료, Harvard Dataverse, 버전 6.1, CC0 1.0. \href{https://doi.org/10.7910/DVN/S4B1ES}{doi:10.7910/DVN/S4B1ES}
+\bibitem{code} 원 연구의 분석 코드, \url{https://github.com/JunWISN/CNEA_Intracellular_Shared} (커밋 \texttt{d3a8180}).
+\end{thebibliography}
+
+\clearpage
+\appendix
+\renewcommand{\thefigure}{\Alph{section}\arabic{figure}}
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\section{용어 정리}\label{app:terms}
+본문에 나오는 용어를 처음 접하는 독자를 위해 정리했다.
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries}p{0.2\linewidth} p{0.74\linewidth}}
+\toprule
+\multicolumn{2}{l}{\textit{생물학과 측정}} \\
+\midrule
+시냅스 & 한 뉴런(출발)이 다른 뉴런(도착)에 신호를 넘기는 연결 지점. 출발 뉴런이 신호를 내면 도착 뉴런의 전압이 조금 오르거나 내린다. \\
+스파이크(활동 전위) & 뉴런 전압이 짧고 크게 솟는 신호. 뉴런이 다음 뉴런에 정보를 보내는 단위다. 비유하면 컵에 물이 차다가 선을 넘으면 확 쏟아지는 것. \\
+EPSP / IPSP & 시냅스를 통해 도착 뉴런에 생기는 작은 전압 변화. EPSP(흥분성)는 전압을 조금 올려 스파이크를 내기 쉽게, IPSP(억제성)는 조금 내려 어렵게 한다. 컵에 물을 조금 붓거나 퍼내는 것에 해당한다. \\
+AP / AP+EPSP 연결 & 템플릿 종류. AP 연결은 도착 쪽에 스파이크가 거의 동시에 나타나는 경우로, 전기 시냅스나 같은 뉴런이 두 전극에 걸린 경우다. AP+EPSP는 강한 흥분성 연결로, 도착 뉴런이 가끔 따라서 스파이크를 낸다. \\
+세포 내 기록 & 세포 안의 전압을 직접 재는 방식. 세포 밖에서 재는 것보다 EPSP·IPSP 같은 작은 변화까지 보인다. \\
+전극, 픽셀, 칩, 접시 & 이 연구의 칩에는 전극 4,096개가 64$\times$64 격자로 있고, 전극 하나를 픽셀이라 부른다. 칩 위에서 뉴런을 키운 배양 하나가 접시다. \\
+지연 & 출발 스파이크에서 도착 뉴런의 반응까지 걸린 시간(ms). \\
+\midrule
+\multicolumn{2}{l}{\textit{분석 방법}} \\
+\midrule
+STA(스파이크 촉발 평균) & 출발 스파이크 시점마다 도착 뉴런의 전압을 같은 길이로 잘라 평균한 것. 잡음은 무작위라 평균하면 줄고(구간 $N$개면 $1/\sqrt{N}$배), 연결에 의한 반응은 매번 같은 자리에 있어 남는다. 시끄러운 경기장에서 같은 말을 여러 번 녹음해 겹치면 목소리만 남는 것과 같다. \\
+템플릿 & 연결 종류별로 STA가 가져야 할 이상적인 모양. \\
+템플릿 정렬 & 연결마다 지연이 달라, 템플릿을 STA의 꼭대기 위치로 밀어서 비교하는 것. 투명 필름을 사진 위에서 밀어 겹쳐 보는 것과 같다. \\
+피어슨 상관계수(PCC) & 두 곡선의 모양이 얼마나 비슷한지($-1$--$1$). 크기는 보지 않고 모양만 본다. \\
+창 제외 규칙 & 도착 신호가 크게 튄 구간(다른 스파이크 등)을 평균에서 빼는 규칙. \\
+이동평균 & 이웃한 값 몇 개를 평균해 곡선을 부드럽게 만드는 처리. \\
+\midrule
+\multicolumn{2}{l}{\textit{평가}} \\
+\midrule
+재현율 / 정밀도 & 재현율은 정답 연결 중 찾아낸 비율, 정밀도는 찾아낸 것 중 정답인 비율. \\
+거짓양성 & 실제로는 연결이 없는데 연결로 판정한 경우. 불이 안 났는데 울린 화재경보기. \\
+FPR / FDR & 교과서의 두 지표. FPR은 연결 없는 쌍 중 잘못 판정된 비율, FDR은 판정된 연결 중 가짜의 비율. 논문의 지표는 둘 다와 다르다(본문 4절). \\
+대조군 & 결과가 우연인지 보려고, 답이 ``없음''인 것이 확실한 조건에서 같은 분석을 하는 것. 이 연구에서는 다른 접시의 신호를 쓴다. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{단계별 세부 그림}
+\setcounter{figure}{0}
+본문에 넣지 않은 그림을 단계 순서대로 모았다. 그림은 모두 CC0 원자료로 만들었다. 논문 그림 일부가 들어간 그림 하나는 싣지 않는다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.5\linewidth]{m0_averaging_demo.png}
+\caption{평균으로 잡음 줄이기(가짜 EPSP로 만든 예시).}
+\end{figure}
+\lead{읽는 법.} 위에서부터 같은 EPSP(빨강)에 큰 잡음을 섞은 구간을 1, 10, 100, 1,000, 10,000개 평균한 결과(파랑)다. 맨 아래는 평균한 구간 수에 따라 남은 잡음의 크기다.
+\lead{알 수 있는 것.} 잡음이 신호의 10배여도 100개를 평균하면 흐릿하게, 1,000개면 뚜렷하게 보인다. 잡음은 $1/\sqrt{N}$로 줄어든다. STA가 수백 번의 스파이크를 필요로 하는 이유이며, M3에서 14--29개로는 부족했던 이유다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.9\linewidth]{m1_roll_demo.png}
+\caption{템플릿 정렬(가짜 EPSP로 만든 예시).}
+\end{figure}
+\lead{읽는 법.} 회색은 STA, 빨강은 EPSP 템플릿이다. 왼쪽은 템플릿을 고정한 경우, 오른쪽은 STA 꼭대기로 옮긴 경우다.
+\lead{알 수 있는 것.} 모양이 같아도 지연이 다르면 고정 템플릿의 PCC는 0.86에 그치고, 옮기면 0.99가 된다. M2에서 정렬을 끄면 23개 중 7개만 찾은 이유다. AP 템플릿은 정의가 ``동시''라 옮기지 않는다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.9\linewidth]{m2_ap_peak_hist.png}
+\caption{Fig4g 연결들의 STA 꼭대기 위치.}
+\end{figure}
+\lead{읽는 법.} 왼쪽은 종류별 꼭대기 위치 분포, 오른쪽은 AP 연결 3,008개만 확대한 것이다. 빨간 점선은 코드 템플릿의 꼭대기(234번), 파란 점선은 그림 템플릿의 꼭대기(269번)다.
+\lead{알 수 있는 것.} AP 연결은 중앙값 235로, 67\%가 코드 위치 $\pm$5 안에 있고 그림 위치 근처는 1.8\%다. AP 템플릿은 옮기지 않으므로, 꼭대기가 몰린 자리가 실제로 쓴 템플릿을 알려 준다. 판정에는 코드 템플릿이 쓰였다(M1).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.9\linewidth]{m2_fig4c_look.png}
+\caption{Fig4c(출발 픽셀 5106)의 STA 예시와 칩 위 지도.}
+\end{figure}
+\lead{읽는 법.} 위 줄은 진폭이 큰 STA, 아래 줄은 EPSP 템플릿과 상관이 높은 STA다. 오른쪽 두 지도는 칩 64$\times$64 위의 진폭과 EPSP 상관이다.
+\lead{알 수 있는 것.} EPSP 모양의 STA가 칩 한 구역에 모여 있어, 판정 대상이 실제 반응임을 판정 전에 확인했다. 맨 왼쪽 위의 뾰족한 STA는 출발 픽셀 자신이다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.85\linewidth]{m3_detect_fig4d.png}
+\caption{Fig4d 네 쌍의 스파이크 검출과 STA 창 제외(M3).}
+\end{figure}
+\lead{읽는 법.} 왼쪽은 출발 뉴런의 전압이다. 초록 점은 STA에 쓰인 스파이크, 빨간 원은 도착 신호가 튀어서 제외된 구간, 회색 X는 후보였다가 탈락한 것이다. 오른쪽은 살아남은 구간의 평균(STA)이다.
+\lead{알 수 있는 것.} EPSP 쌍은 14개, IPSP 쌍은 29개로 STA를 만들었다. AP 쌍은 도착 신호가 매번 크게 솟아 모든 구간이 제외됐고, AP+EPSP 쌍은 스파이크 모양 규칙에 걸려 0개가 됐다. 짧은 예시 기록으로는 평균할 양이 부족하다.
+
+\clearpage
+\section{추가 분석: 창 끝에 몰린 EPSP}\label{app:extra}
+\setcounter{figure}{0}
+재현 과정에서 Fig4g의 EPSP 연결 중 11.5\%가 지연이 정렬 범위의 끝(460--469샘플, 약 25\,ms)에 몰려 있는 것을 보았다. 끝에 몰린 값은 정말로 늦은 연결일 수도 있고, 판정 과정이 만든 모양일 수도 있다. 이를 가르기 위해 결과를 보기 전에 두 기준을 정하고 확인했다. 연결이 없는 가짜 STA 중 끝에서 통과하는 비율이 균등할 때의 2배 이상인지, 그리고 끝 지연 연결이 시간 구간별 지도에 다시 나오는 비율이 중간 지연의 70\% 이하인지다. 이 분석은 재현의 범위를 넘는 추가 관찰이며, 아래 한계 때문에 가설 수준으로 둔다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.75\linewidth]{gap2_fig6a_look.png}
+\caption{가짜 STA의 재료로 쓴 ED Fig6a 전압 기록 4개(같은 칩 33분).}
+\end{figure}
+\lead{읽는 법.} 왼쪽은 33분 전체(회색은 1초마다의 최소--최대), 오른쪽은 5분 지점 2초 확대다. 0--10분은 규칙적으로 발화하고, 10--26분은 약물(CNQX+APV, 시냅스 전달 차단제)로 조용하며, 27분 이후 다시 살아난다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{gap2_null_delay.png}
+\caption{연결이 없는 가짜 STA를 판정했을 때 EPSP로 통과한 것들의 지연.}
+\end{figure}
+\lead{알 수 있는 것.} 무작위 시점으로 가짜 STA 24,000개를 만들어 판정하자 52개가 EPSP로 통과했고, 그중 19.2\%가 460--469에 있었다(균등하면 4.4\%). 오른쪽은 판정 전 가짜 STA의 최대 위치로, 창 끝에 몰린다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.92\linewidth]{gap2_rule_effect.png}
+\caption{무작위 시점 10만 개의 평균. 검정은 창 제외 규칙 끔, 빨강은 논문 규칙, 파랑은 앞부분 규칙만 끔.}
+\end{figure}
+\lead{알 수 있는 것.} 규칙을 끄면 평균이 평평하지만, 켜면 발화가 있는 구간에서 창 끝으로 갈수록 오른다. 창의 내용을 보고 일부를 버리면 남은 창의 평균 모양이 바뀌는 선택 편향이다. 오르막은 0.005--0.04\,mV로 작지만, PCC는 크기를 보지 않으므로 EPSP 템플릿과 닮을 수 있다.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{gap2_submap_repeat.png}
+\caption{시간 구간별 연결 지도 6장에 다시 나오는 횟수.}
+\end{figure}
+\lead{알 수 있는 것.} 진짜 연결이라면 여러 시간 구간에서 반복해 나와야 한다. 같은 상관값에서 끝 지연 EPSP는 중간 지연(300--400)의 60\%만 다시 나왔다.
+
+\lead{정리와 한계.} 두 기준(2배 이상, 70\% 이하)을 모두 충족해, 끝 지연 EPSP 일부는 창 제외 규칙이 만든 모양일 수 있다는 근거를 얻었다. 다만 가짜 통과 52개 중 42개가 한 기록의 한 시간 구간에서 나와 결과가 그 구간에 크게 기대고, 늦은 진짜 연결이 원래 덜 안정적이라는 설명도 배제하지 못했다. 공개 데이터로 할 수 있는 범위의 관찰로 둔다.
+
+\end{document}
