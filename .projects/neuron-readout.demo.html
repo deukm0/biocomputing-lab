@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배양 뉴런 4분류 미니 데모</title>
+<!-- 프로젝트 허브 대표 카드의 미니 데모. 허브가 sandbox iframe으로 띄운다(외부 리소스 없음).
+     실험 2의 4분류(cv10)에서 시험 발화마다 16개 네트워크가 실제로 낸 예측을 그대로 다시 보여 준다.
+     브라우저에서 학습·분류를 다시 돌리지 않는다 — 값은 m2/demo_predictions.py가 저장한 결과에서 왔다.
+     뉴런 반응 데이터는 라이선스(CC BY-NC-ND 4.0)상 재가공본을 공유할 수 없어 싣지 않았다. -->
+<style>
+  :root { --bg:#e9dfc6; --ink:#24231f; --muted:#5f5d55; --faint:#6e6960; --olive:#68604d; --paper:#fbfaf6;
+    --f0:#b5653f; --f1:#e0aa5c; --m0:#3f6584; --m1:#8fb0c9; --yes:#4f8a5b; --no:#b04a43; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--ink); font:14px/1.5 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    display:flex; align-items:center; justify-content:center; padding:16px; overflow:hidden; }
+  .stage { width:100%; max-width:520px; display:flex; flex-direction:column; gap:10px; }
+  .cue { font-size:13px; font-weight:600; text-align:center; }
+  .cue span { font-weight:400; color:var(--faint); }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .seg { display:inline-flex; background:rgba(251,250,246,.6); border-radius:999px; padding:3px; gap:2px; }
+  button { font:inherit; font-size:13px; font-weight:600; border:0; border-radius:999px; padding:6px 11px; cursor:pointer; background:transparent; color:var(--muted); }
+  button[aria-pressed="true"] { background:var(--olive); color:#fff; }
+  button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  .go { background:var(--ink); color:#fff; padding:6px 16px; }
+  .go:disabled { opacity:.5; cursor:default; }
+  .card { background:var(--paper); border-radius:16px; padding:10px 12px; box-shadow:0 2px 0 rgba(68,63,49,.12); display:flex; flex-direction:column; gap:8px; }
+  .pick { display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--faint); }
+  .pick .c { display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:999px; background:rgba(104,96,77,.08); color:var(--ink); font-weight:600; font-size:12px; }
+  .pick .c[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; flex:none; }
+  .grid { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; }
+  .cell { aspect-ratio:1.6; border-radius:7px; background:rgba(104,96,77,.1); position:relative; transition:background .18s ease-out, transform .18s ease-out; }
+  .cell.on { transform:scale(1.04); }
+  .cell.miss::after { content:"×"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px; text-shadow:0 0 2px rgba(0,0,0,.4); }
+  .glabel { font-size:11px; color:var(--faint); display:flex; justify-content:space-between; }
+  .tally { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; font-size:11px; color:var(--muted); }
+  .tally div { display:flex; flex-direction:column; gap:2px; }
+  .tally .bar { height:5px; border-radius:3px; background:rgba(104,96,77,.12); overflow:hidden; }
+  .tally .bar i { display:block; height:100%; width:0; transition:width .25s ease-out; }
+  .verdict { display:flex; justify-content:space-between; align-items:baseline; font-size:13px; color:var(--muted); min-height:22px; }
+  .verdict strong { font-size:15px; white-space:nowrap; }
+  .yes { color:var(--yes); } .no { color:var(--no); }
+  .note { font-size:11.5px; color:var(--faint); text-align:center; }
+  /* 허브 폰 카드처럼 칸이 낮으면(약 360px) 막대 집계와 부제를 빼서 안내·결과·출처가 다 보이게 한다 */
+  @media (max-height:380px) { body { padding:10px 14px; } .stage { gap:7px; } .tally, .glabel, .cue span { display:none; } .card { padding:8px 10px; gap:6px; }
+    .pick { gap:4px; } .pick .c { padding:3px 7px; font-size:11px; } .note { font-size:10.5px; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="cue">들려준 소리를 고르고 분류하기를 눌러 보세요 <span>· 뉴런 접시 16개가 각각 맞힙니다</span></div>
+  <div class="row">
+    <div class="seg" role="group" aria-label="읽는 방법">
+      <button type="button" data-m="A" aria-pressed="true">10초 평균</button>
+      <button type="button" data-m="C" aria-pressed="false">프레임별</button>
+    </div>
+    <button type="button" class="go" id="go">분류하기</button>
+  </div>
+  <div class="card">
+    <div class="pick" role="group" aria-label="들려준 소리" id="pick"></div>
+    <div class="glabel"><span>뉴런 접시 16개의 판정</span><span id="rep"></span></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="tally" id="tally"></div>
+  </div>
+  <div class="verdict" aria-live="polite"><span id="score">지금까지 0개 판정</span><strong id="v"></strong></div>
+  <div class="note">실험에서 저장한 실제 예측(시험 발화 40개 × 접시 16개) · 뉴런 반응은 라이선스상 싣지 않음</div>
+</div>
+<script>
+  // 조건 순서: 여성 zero, 여성 one, 남성 zero, 남성 one. 각 조건 반복 1~10, 칸마다 접시 16개의 예측(0~3).
+  const P = {"A":["1000000011000001","1001000200110000","3000100000000010","0000010000000000","0000100000110001","0000100002100211","2200000200020100","2100101000000002","0000100002012011","0020020030010013","1310011111000201","1110011110011000","1001101111001101","3101001111010101","3111111110101111","1311110111201110","3010011111331102","1111111113321111","3311111111131131","1120011111132110","1211122220202231","2223222231232102","3222222322322221","3221222232232222","3223322232301222","2232323232222233","3233322222232232","2223232322322222","2222322233122222","0132323323232232","1321132222203332","0132233333322323","3332332332323333","2332333223333333","3322332333333333","1332233332331333","2333222333233333","0323333333333333","2333333333333333","3332233323333333"],"C":["0000000000000201","0001100000110000","0001100000100000","0000000000010000","0000000000000000","0000101000100000","2200000020000100","2000100000000000","0000000000000012","0000021002010010","1311011111101111","1111110111011000","1110011111131111","1111001111011111","1111011111001111","1111111111111111","1110110111101111","1111130111101101","0311111110101121","1213211111031111","0223222213232032","3322322230222222","2222222222322223","2223222222232222","2223322222323222","2222222222222232","2233222202332222","3223222220222222","2223022222222222","2222222233222222","1333233332333333","0123232233333323","3233232332333333","1333233233333333","3232332333233323","3232323331333333","3333223333223333","3322233333333333","2333233333233333","2322233333333333"]};
+  const NAMES = ["여성 zero", "여성 one", "남성 zero", "남성 one"];
+  const COLORS = ["var(--f0)", "var(--f1)", "var(--m0)", "var(--m1)"];
+  let method = "A", cond = 0, rep = 1, running = false;
+  const seen = { A: { n: 0, ok: 0 }, C: { n: 0, ok: 0 } };
+  const $ = (id) => document.getElementById(id);
+
+  $("pick").innerHTML = NAMES.map((n, i) =>
+    `<button type="button" class="c" data-c="${i}" aria-pressed="${i === 0}"><span class="dot" style="background:${COLORS[i]}"></span>${n}</button>`).join("");
+  $("grid").innerHTML = Array.from({ length: 16 }, () => '<div class="cell"></div>').join("");
+  $("tally").innerHTML = NAMES.map((n, i) =>
+    `<div><span>${n}</span><span class="bar"><i style="background:${COLORS[i]}"></i></span></div>`).join("");
+  const cells = [...document.querySelectorAll(".cell")], bars = [...document.querySelectorAll(".tally i")];
+
+  function reset() {
+    cells.forEach((c) => { c.style.background = ""; c.className = "cell"; });
+    bars.forEach((b) => (b.style.width = "0"));
+    $("v").textContent = ""; $("v").className = "";
+    $("rep").textContent = `${NAMES[cond]} · ${rep}번째 녹음`;
+  }
+  function score() {
+    const s = seen[method];
+    const all = method === "A" ? 68 : 79;
+    $("score").textContent = s.n ? `누적 ${Math.round((s.ok / s.n) * 100)}% (판정 ${s.n}번) · 전체 ${all}%` : `이 방법의 전체 정답률 ${all}%`;
+  }
+  function classify() {
+    if (running) return;
+    running = true; $("go").disabled = true; reset();
+    const preds = [...P[method][cond * 10 + rep - 1]].map(Number);
+    const counts = [0, 0, 0, 0];
+    preds.forEach((p, i) => setTimeout(() => {
+      cells[i].style.background = COLORS[p];
+      cells[i].className = "cell on" + (p === cond ? "" : " miss");
+      counts[p] += 1;
+      bars.forEach((b, k) => (b.style.width = (counts[k] / 16) * 100 + "%"));
+      setTimeout(() => cells[i].classList.remove("on"), 160);
+      if (i === 15) {
+        const ok = counts[cond];
+        seen[method].n += 16; seen[method].ok += ok;
+        const v = $("v");
+        v.textContent = `16개 중 ${ok}개 맞힘`;
+        v.className = ok >= 8 ? "yes" : "no";
+        score();
+        rep = (rep % 10) + 1;               // 다음 누름은 같은 소리의 다음 녹음
+        running = false; $("go").disabled = false;
+      }
+    }, 70 + i * 55));
+  }
+  $("go").onclick = classify;
+  document.querySelectorAll("#pick .c").forEach((b) => b.onclick = () => {
+    if (running) return;
+    document.querySelectorAll("#pick .c").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    cond = Number(b.dataset.c); rep = 1; reset();
+  });
+  document.querySelectorAll(".seg button").forEach((b) => b.onclick = () => {
+    if (running) return;
+    document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    method = b.dataset.m; reset(); score();
+  });
+  reset(); score();
+</script>
+</body>
+</html>

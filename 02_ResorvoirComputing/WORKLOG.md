@@ -1,5 +1,13 @@
 # 작업 기록
 
+## 2026-12-05 · 프로젝트 허브 대표 카드
+
+- 사용자 결정: 허브(deukm0-project-hub) 대표 3개에서 실험 1(STA)을 내리고 실험 2를 1순위로 올린다. STA는 Research 탭에 그대로 남는다.
+- 한 저장소에서 두 프로젝트를 내려고 허브 로더를 확장했다(허브 스키마 v5.4, 사용자 승인). 루트 `.project.json`(STA)에 더해 `.projects/neuron-readout.json`을 읽는다. `repoPath: 02_ResorvoirComputing`로 이 폴더의 커밋만 활동 이력에 센다.
+- 대표 카드 데모 `.projects/neuron-readout.demo.html`: 사용자 결정으로 브라우저에서 학습·분류를 다시 돌리지 않는다. 저장해 둔 실제 예측을 같은 동작으로 다시 보여 준다. 소리를 고르고 분류하기를 누르면 접시 16개 칸이 차례로 예측 색으로 칠해진다. 10초 평균(A)과 프레임별(C)을 바꿔 볼 수 있다.
+- 예측은 `m2/demo_predictions.py`로 뽑았다(`m2/results/four_cv10_predictions.json`, 4분류 cv10, 시험 발화 40개 × 접시 16개, 예측 라벨만 있고 반응은 없음). 평균이 README와 같다(A 68.0%, C 79.2%). 처음에는 시험 발화 순서를 겹 정렬로 잘못 맞춰 37%가 나왔고, `fold_data`와 같은 순서로 고쳤다.
+- 데모에서 보이는 것: 틀린 예측은 대부분 같은 화자 안(zero ↔ one)에서 나온다. 화자를 넘는 오답은 드물다.
+
 ## 2026-12-05 · 최종 점검, 그림 노트, 정리 보고서
 
 - 최종 점검: BRIEF 마일스톤 M1~M3와 정리의 완료 조건을 모두 충족했다. `m2/test_readout.py`와 `common/test_tohoku.py`가 통과했다. 문서 링크를 점검해, 폴더 이동 뒤 깨져 있던 링크 하나(WORKLOG의 PUBLIC_DATA_SURVEY)를 고쳤다.

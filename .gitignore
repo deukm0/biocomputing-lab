@@ -15,6 +15,8 @@
 !/.project.svg
 !/.project.wide.svg
 !/.project.demo.html
+# 한 저장소의 프로젝트 여럿(허브 스키마 v5.4): .projects/<slug>.json + <slug>.demo.html
+!/.projects/
 
 # 허용한 폴더 안에서도 제외
 *.pdf
