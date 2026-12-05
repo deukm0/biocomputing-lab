@@ -116,29 +116,48 @@
         "value": "75%",
         "label": "앞 2.5초만 읽어도 75%였습니다 — 나머지 7.5초는 52%",
         "visual": {
-          "type": "cells",
-          "items": [
+          "type": "timeline",
+          "total": 10,
+          "unit": "초",
+          "segments": [
             {
-              "value": "75%",
-              "note": "앞 2.5초"
+              "from": 0,
+              "to": 2.5,
+              "label": "75%",
+              "on": true
             },
             {
-              "value": "52%",
-              "note": "2.5~10초"
+              "from": 2.5,
+              "to": 10,
+              "label": "52%",
+              "on": false
             }
-          ]
+          ],
+          "note": "그 구간만 읽었을 때 정확도"
         }
       },
       {
         "value": "64.5%",
         "label": "화자를 바꾸면 64.5%로 떨어졌습니다 — 같은 화자는 76.3%",
         "visual": {
-          "type": "flow",
-          "steps": [
-            "76.3%",
-            "화자 바꿈",
-            "64.5%"
-          ]
+          "type": "columns",
+          "unit": "%",
+          "items": [
+            {
+              "label": "우연",
+              "value": 50
+            },
+            {
+              "label": "같은",
+              "value": 76.3
+            },
+            {
+              "label": "전환",
+              "value": 64.5
+            }
+          ],
+          "highlight": 2,
+          "note": "우연 · 같은 화자 · 화자 전환"
         }
       }
     ]
