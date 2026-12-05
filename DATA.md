@@ -36,7 +36,7 @@ export BIOCOMP_DATA_DIR=/path/to/data
 |---|---|
 | `Fig4a_templates.xlsx` | 헤더 `AP, AP+EP, EPSP, IPSP`, 705샘플 × 4 (템플릿) |
 | `Fig4c.xlsx` | 4,096 × 705. **출발 픽셀 5106**(SI Fig 11) 기준, 도착 픽셀 4,096개 각각의 STA (행 우선, 5106 자신 포함). 값이 -22 근처라 DC 오프셋이 있다. 5106은 Fig4f·Fig4g에 없다 |
-| `Fig4d.xlsx` | 시트 `AP`, `AP_EPSP`, `EPSP`, `IPSP`, 열 `Pre`, `Post`. 종류별 연결 쌍 하나의 원신호 5~8초. 평균 0 근처, 스파이크가 위쪽(부호 반전 이미 적용된 것으로 보임) |
+| `Fig4d.xlsx` | 시트 `AP`, `AP_EPSP`, `EPSP`, `IPSP`, 열 `Pre`, `Post`. 종류별 연결 쌍 하나의 그림용 예시 신호 5~8초. **원신호가 아니라 10샘플 이동평균으로 다듬은 신호다**(스펙트럼 941.5 Hz 배수에 골, 논문 그림 코드에도 10샘플 평균. `01_Synapse-STA` README 틈 5). 평균 0 근처, 스파이크가 위쪽(부호 반전 이미 적용된 것으로 보임) |
 | `Fig4g.xlsx` | 최종 연결 71,127행: 출발 픽셀, 도착 픽셀, 상관계수, 종류(1=EPSP, 0.5=AP+EPSP, 0=AP/전기 시냅스, -1=IPSP), 피크 위치(샘플) |
 | `Fig4b_Actual_STA.txt`, `Fig4b_Cross-dish_STA_10_groups.txt` | 상관계수 값만 (파형 아님). 실제 vs 다른 접시 대조군. Actual = 가장 활발한 출발 1,000개 × 4,096, EPSP 템플릿 |
 | `ED_FIG2b.txt` | 위와 같은 4,096,000쌍의 4개 템플릿 PCC (열 AP, APEP, EPSP, IPSP) |
@@ -49,6 +49,7 @@ export BIOCOMP_DATA_DIR=/path/to/data
 ## 주의사항
 
 - 원시 신호에 샘플마다 약 0.0325 단위의 계단형 디지털 잡음이 있다. 창 9 미디안 필터로 제거된다(ED_FIG6a에서 확인).
+- **출발·도착 짝이 있는 긴 원신호는 공개되지 않았다.** 다듬지 않은 긴 신호(`ED_FIG6a_trace1~4`, `Fig2a`, `Fig3a`)는 있지만 어느 픽셀인지, Pre·Post 짝인지 알 수 없어 STA를 만들 수 없다. 연결 쌍 신호는 위 `Fig4d`(다듬은 예시)뿐이다.
 - Dataverse 파일이 원시 값인지 mV 변환 값인지는 아직 확인하지 않았다 (`01_Synapse-STA/METHOD.md` 참고).
 
 ## 실험 2: Tohoku 음성 과제 데이터
