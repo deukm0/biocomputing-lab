@@ -16,7 +16,7 @@
 4. **판정:** 가장 높은 PCC가 임계값(0.80, IPSP만 0.89)을 넘으면 그 종류의 연결로 본다.
 5. **거짓양성 추정:** 다른 칩(다른 접시)의 도착 신호로 같은 계산을 해서, θ를 넘는 쌍이 몇 개 나오는지 센다.
 
-설정값은 논문 코드([JunWISN/CNEA_Intracellular_Shared](https://github.com/JunWISN/CNEA_Intracellular_Shared))에서 확인해 [METHOD.md](METHOD.md)에 적었다. 데이터는 Harvard Dataverse의 그림 원자료다 ([DATA.md](../DATA.md)).
+설정값은 논문 코드([JunWISN/CNEA_Intracellular_Shared](https://github.com/JunWISN/CNEA_Intracellular_Shared))에서 확인해 [METHOD.md](METHOD.md)에 적었다. 데이터는 Harvard Dataverse의 그림 원자료다 ([데이터_출처.md](../데이터_출처.md)).
 
 ## 출처와 재현 환경
 
@@ -31,13 +31,13 @@
 
 | 위치 | 내용 | 출처 |
 |---|---|---|
-| `common/data.py`, `common/test_data.py` | 데이터 경로·로더, 로더 테스트 | 이 저장소에서 작성 |
-| `common/templates.py` | 템플릿 4개(AP, EPSP, IPSP, AP+EPSP) 생성 | **논문 코드에서 옮김:** `CNEALib_Mapping.py`의 `Template_AP`, `Template_PSP`, 기본 템플릿 설정(2404~2406행) |
-| `common/judge.py` | STA 하나를 템플릿과 비교해 종류를 판정 | **논문 코드에서 옮김:** `CNEALib_Mapping.py` 2533~2672행 `Relation_Define_STA_v5` |
+| `data_analysis_code/data.py`, `data_analysis_code/test_data.py` | 데이터 경로·로더, 로더 테스트 | 이 저장소에서 작성 |
+| `data_analysis_code/templates.py` | 템플릿 4개(AP, EPSP, IPSP, AP+EPSP) 생성 | **논문 코드에서 옮김:** `CNEALib_Mapping.py`의 `Template_AP`, `Template_PSP`, 기본 템플릿 설정(2404~2406행) |
+| `data_analysis_code/judge.py` | STA 하나를 템플릿과 비교해 종류를 판정 | **논문 코드에서 옮김:** `CNEALib_Mapping.py` 2533~2672행 `Relation_Define_STA_v5` |
 | `01_Synapse-STA/m0`~`m4` | 마일스톤별 실험 스크립트와 결과 표 | 이 저장소에서 작성 |
 | `01_Synapse-STA/gap2` | 추가 분석: 논문과 어긋난 부분(Fig6a 원신호·가짜 STA·판정 규칙 효과) | 이 저장소에서 작성 |
 
-그 밖의 폴더: `figures/`는 모든 그림(`m0_`~`m4_`, `gap2_`로 시작), `docs/`는 정리 보고서(`report/`, 커밋함)와 실험 1 전달노트(개인 노트, 커밋 안 함), `papers/`는 논문 보충자료 PDF(커밋 안 함). 원본 데이터는 저장소 루트의 `data/harvard_dataverse/`에 둔다([DATA.md](../DATA.md)).
+그 밖의 폴더: `figures/`는 모든 그림(`m0_`~`m4_`, `gap2_`로 시작), `docs/`는 정리 보고서(`report/`, 커밋함)와 실험 1 전달노트(개인 노트, 커밋 안 함). 논문과 보충자료 PDF는 루트 `00_papers/실험/01_STA/`에 둔다(커밋 안 함). 원본 데이터는 저장소 루트의 `data/harvard_dataverse/`에 둔다([데이터_출처.md](../데이터_출처.md)).
 
 - **옮긴 코드의 권리:** 원본 저장소([JunWISN/CNEA_Intracellular_Shared](https://github.com/JunWISN/CNEA_Intracellular_Shared))에는 라이선스가 명시되어 있지 않다. 위 두 파일의 원 저작권은 원저자에게 있고, 논문 결과를 재현·검증하려는 목적으로만 옮겼다. 원저자가 요청하면 삭제한다.
 - **AI 활용:** 코드는 AI 코딩 도구(Claude Code)로 작성했다. 단계마다 무엇을 확인할지, 결과를 보기 전의 판정 기준([BRIEF.md](BRIEF.md)), 결과 해석과 논문과의 비교는 내가 정했다. 내가 낸 가설은 문서에 [내 아이디어]로 표시했다. 커밋마다 `Co-Authored-By: Claude`가 붙어 있다.
@@ -126,7 +126,7 @@
 PY=~/.venvs/biocomp/bin/python
 
 # 공통 코드 테스트
-cd common && $PY test_data.py && cd ..
+cd data_analysis_code && $PY test_data.py && cd ..
 
 # 세션 0: 평균으로 잡음 줄이기
 $PY 01_Synapse-STA/m0/averaging_demo.py

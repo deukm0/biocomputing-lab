@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "common"))
+sys.path.insert(0, str(HERE.parents[1] / "data_analysis_code"))
 sys.path.insert(0, str(HERE))
 from readout import EXPLORE_METHODS, METHODS, SUPP_METHODS, make_readout  # noqa: E402
 from tohoku import CONDITIONS, load_network, selected_networks  # noqa: E402

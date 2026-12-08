@@ -1,7 +1,7 @@
 """공개 데이터(Harvard Dataverse, doi:10.7910/DVN/S4B1ES) 로더.
 
 데이터 위치: <공용 데이터 폴더>/harvard_dataverse. 공용 데이터 폴더는 환경변수 BIOCOMP_DATA_DIR, 없으면 <저장소>/data.
-파일별 구조는 DATA.md 참고.
+파일별 구조는 데이터_출처.md 참고.
 """
 import os
 from pathlib import Path

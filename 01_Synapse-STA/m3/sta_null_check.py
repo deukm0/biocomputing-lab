@@ -12,8 +12,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT), str(ROOT / "common"), str(Path(__file__).resolve().parent)]
-from common.data import load_fig4d  # noqa: E402
+sys.path[:0] = [str(ROOT), str(ROOT / "data_analysis_code"), str(Path(__file__).resolve().parent)]
+from data_analysis_code.data import load_fig4d  # noqa: E402
 from judge import judge  # noqa: E402
 from templates import template_psp  # noqa: E402
 from detect import FS, PRE, STA_LEN, detect, sta  # noqa: E402

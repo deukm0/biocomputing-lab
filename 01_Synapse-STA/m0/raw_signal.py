@@ -18,7 +18,7 @@ plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
 FS = 1205120 / 128
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data_analysis_code"))
 from data import data_dir  # noqa: E402
 
 DATA = data_dir() / "Fig4d.xlsx"

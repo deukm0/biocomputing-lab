@@ -1,7 +1,7 @@
 """허브 대표 카드 데모용: 4분류 cv10에서 시험 발화마다 네트워크별 예측(A, C)을 저장한다.
 
 반응 데이터는 저장하지 않는다 — 예측 라벨(0~3)만 (정확도·혼동 행렬과 같은 분석 결과).
-입력: m1/splits.csv, Tohoku 반응(common/tohoku.py)
+입력: m1/splits.csv, Tohoku 반응(data_analysis_code/tohoku.py)
 출력: m2/results/four_cv10_predictions.json
 실행: ~/.venvs/biocomp/bin/python 02_ResorvoirComputing/m2/demo_predictions.py
 """

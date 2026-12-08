@@ -1,4 +1,4 @@
-"""M3-3: Fig4d에서 만든 STA를 M2 판정 함수(common/judge.py)로 판정한다.
+"""M3-3: Fig4d에서 만든 STA를 M2 판정 함수(data_analysis_code/judge.py)로 판정한다.
 
 AP·AP_EPSP는 STA에 쓴 창이 0개라 판정할 수 없다 (detect_fig4d.py 참고).
 EPSP는 가짜 봉우리가 섞였으므로, 참고용으로 '높이 1 mV 이상 스파이크만' 쓴 STA도 판정한다.
@@ -12,9 +12,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "common"))
+sys.path.insert(0, str(ROOT / "data_analysis_code"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common.data import load_fig4d  # noqa: E402
+from data_analysis_code.data import load_fig4d  # noqa: E402
 from judge import THRESHOLDS, judge  # noqa: E402
 from templates import base_templates  # noqa: E402
 from detect import FS, detect, sta  # noqa: E402

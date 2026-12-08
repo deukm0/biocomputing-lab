@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data_analysis_code"))
 from tohoku import N_REPEATS, load_spon, selected_networks  # noqa: E402
 
 OUT = Path(__file__).resolve().parent

@@ -18,7 +18,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parents[1] / "common"))
+sys.path.insert(0, str(HERE.parents[1] / "data_analysis_code"))
 from fig6a import FS, load_trace  # noqa: E402
 from templates import ap_epsp_template, base_templates, template_psp  # noqa: E402
 

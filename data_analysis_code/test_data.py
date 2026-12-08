@@ -1,4 +1,4 @@
-"""로더 테스트. 실행: ~/.venvs/biocomp/bin/python common/test_data.py"""
+"""로더 테스트. 실행: ~/.venvs/biocomp/bin/python data_analysis_code/test_data.py"""
 import numpy as np
 
 from data import (FIG4D_SHEETS, STA_LEN, TEMPLATE_NAMES, load_fig4c, load_fig4d,
@@ -27,7 +27,7 @@ def test_fig4g():
     g = load_fig4g()
     assert len(g) == 71127
     counts = g["type"].value_counts().to_dict()
-    assert counts == {1: 63574, 0.5: 4065, 0: 3008, -1: 480}  # DATA.md, 논문과 같음
+    assert counts == {1: 63574, 0.5: 4065, 0: 3008, -1: 480}  # 데이터_출처.md, 논문과 같음
 
 
 def test_pixel_rc():

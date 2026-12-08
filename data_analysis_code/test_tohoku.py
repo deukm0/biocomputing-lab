@@ -1,4 +1,4 @@
-"""Tohoku 로더 테스트 (02 M1). 실행: ~/.venvs/biocomp/bin/python common/test_tohoku.py
+"""Tohoku 로더 테스트 (02 M1). 실행: ~/.venvs/biocomp/bin/python data_analysis_code/test_tohoku.py
 정확도는 계산하지 않는다. 축·파일 수·결측만 본다.
 """
 import numpy as np

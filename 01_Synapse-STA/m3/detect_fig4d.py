@@ -10,7 +10,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common.data import load_fig4d  # noqa: E402
+from data_analysis_code.data import load_fig4d  # noqa: E402
 from detect import FS, PRE, STA_LEN, detect, sta  # noqa: E402
 
 FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다

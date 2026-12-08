@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data_analysis_code"))
 from data import load_fig4c, load_templates  # noqa: E402
 from judge import judge  # noqa: E402
 

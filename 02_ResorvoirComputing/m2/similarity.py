@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "common"))
+sys.path.insert(0, str(HERE.parents[1] / "data_analysis_code"))
 from tohoku import CONDITIONS, load_network, selected_networks  # noqa: E402
 
 WINDOWS = {"0–2.5초": slice(0, 50), "2.5–10초": slice(50, 200)}

@@ -1,6 +1,6 @@
 """논문 코드의 스파이크 검출과 STA를 Fig4d(이미 mV 단위)에 맞게 옮긴 것.
 
-원본: external/CNEA_Intracellular_Shared/CNEALib_Mapping.py
+원본: paper_code/CNEA_Intracellular_Shared/CNEALib_Mapping.py
   - Spike_Index_Gen_Intra_v2 (1060~1228행)
   - Generate_STA_Intra_PSP  (1647~1768행)
 원본은 원시 값(V, 이득 30)을 받아 -1을 곱하고 /30*1000으로 mV로 바꾼다.

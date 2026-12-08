@@ -16,10 +16,11 @@ python3 -m venv ~/.venvs/biocomp
 ~/.venvs/biocomp/bin/pip install -r requirements.txt
 ```
 
-데이터는 [DATA.md](DATA.md)를 보고 받는다. 원본은 모두 루트 `data/`(또는 환경변수 `BIOCOMP_DATA_DIR`) 아래에 둔다: 실험 1은 `data/harvard_dataverse/`, 실험 2는 `data/tohoku/`.
+데이터는 [데이터_출처.md](데이터_출처.md)를 보고 받는다. 원본은 모두 루트 `data/`(또는 환경변수 `BIOCOMP_DATA_DIR`) 아래에 둔다: 실험 1은 `data/harvard_dataverse/`, 실험 2는 `data/tohoku/`.
 
 ## 문서
 
-- [DATA.md](DATA.md): 데이터 출처·라이선스·형식
-- [docs/](docs/): 실험을 넘는 조사. [공개 데이터 점검](docs/PUBLIC_DATA_SURVEY.md), [에너지 근거](docs/ENERGY_RESEARCH.md), [시장 경로](docs/MARKET_PATHS.md), [공통 역량](docs/COMMON_CAPABILITIES.md)
+- [데이터_출처.md](데이터_출처.md): 데이터 출처·라이선스·형식
+- [docs/](docs/): 실험을 넘는 조사. [공개 데이터 점검](docs/공개_데이터_점검.md). 목표·지원·실험 정리·시장 조사는 개인 노트라 로컬에만 있다
+- `data_analysis_code/`: 데이터를 읽고 연결을 판정하는 코드
 - 각 실험 폴더: `README.md`(질문 → 방법 → 결과 → 한계), `BRIEF.md`(실험 전에 정한 가설·판정 기준), `STATE.md`(현재 상태), `WORKLOG.md`(실험 일지), `CONCEPTS.md`(개념 노트), `FIGURES.md`(그림 설명). 코드는 `m0/`, `m1/` …, 그림은 `figures/`(`mN_` 접두사)

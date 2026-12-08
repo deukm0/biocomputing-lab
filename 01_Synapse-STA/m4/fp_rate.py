@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from common.data import data_dir  # noqa: E402
+from data_analysis_code.data import data_dir  # noqa: E402
 
 D = data_dir()
 OUT = Path(__file__).parent

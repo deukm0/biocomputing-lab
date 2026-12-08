@@ -4,9 +4,9 @@
 !/.gitignore
 !/README.md
 !/CLAUDE.md
-!/DATA.md
+!/데이터_출처.md
 !/requirements.txt
-!/common/
+!/data_analysis_code/
 !/docs/
 !/01_Synapse-STA/
 !/02_ResorvoirComputing/
@@ -25,11 +25,15 @@ __pycache__/
 .DS_Store
 .env
 # 개인 노트
-/docs/개인실험_전체정리.md
+/docs/내_목표.md
+/docs/연구실_지원.md
+/docs/실험_정리.md
+/docs/조사_시장_에너지.md
+/docs/그림/
 /01_Synapse-STA/docs/*
 !/01_Synapse-STA/docs/report/
 !/01_Synapse-STA/docs/report/report.pdf
-# 실험별 논문 (이 실험에서만 쓰는 것. 공통 논문은 00_papers/)
+# 논문 PDF는 00_papers/ 에만 둔다 (허용 목록 밖). 아래는 실수 방지
 /*/papers/
 # 01: 논문 그림 일부가 들어간 그림 (나머지 01 그림은 CC0 데이터로 만들어 커밋한다)
 /01_Synapse-STA/figures/m2_row_assign.png
