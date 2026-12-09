@@ -20,7 +20,7 @@
     "live": null,
     "repo": "https://github.com/deukm0/biocomputing-lab",
     "writeup": null,
-    "report": "https://github.com/deukm0/biocomputing-lab/blob/main/01_Synapse-STA/docs/report/report.pdf"
+    "report": "/reports/synapse-sta.pdf"
   },
   "highlights": [
     "논문이 찾은 신경세포 연결 23개를, 판정 단계에서 공개 데이터로 종류까지 똑같이 다시 찾았습니다",

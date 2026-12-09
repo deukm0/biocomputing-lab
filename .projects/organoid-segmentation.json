@@ -19,7 +19,7 @@
     "live": null,
     "repo": "https://github.com/deukm0/biocomputing-lab",
     "writeup": null,
-    "report": "https://github.com/deukm0/biocomputing-lab/blob/main/03_Organoid-Segmentation/docs/report/report.pdf"
+    "report": "/reports/organoid-segmentation.pdf"
   },
   "highlights": [
     "네 방법을 같은 시험으로 비교해, 학습한 SegFormer가 두 실험실에서 Dice 0.961·0.955로 가장 잘 칠했습니다",
