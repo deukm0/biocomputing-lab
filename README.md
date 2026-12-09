@@ -7,7 +7,7 @@
 | 폴더 | 질문 | 상태 |
 |---|---|---|
 | [01_Synapse-STA](01_Synapse-STA/) | 세포 내 기록에서 시냅스 연결을 어떻게 판정하나? (하버드 iMEA 논문 STA 템플릿 매칭 재현) | 완료 (2026-11-12) |
-| [02_ReservoirComputing](02_ReservoirComputing/) | 기록된 배양 뉴런 반응에 선형 리드아웃만 붙여 음성 조건(화자·숫자)을 구분할 수 있나? (Tohoku 데이터) | 완료 (2026-12-05) |
+| [02_ReservoirComputing](02_ReservoirComputing/) | 기록된 배양 뉴런 반응에 선형 리드아웃만 붙여 음성 조건(화자·숫자)을 구분할 수 있나? (Tohoku 데이터) | 완료 (2026-12-05), 추가 분석 M4 뉴런 섞어 읽기 (2026-12-09) |
 | [03_Organoid-Segmentation](03_Organoid-Segmentation/) | 뇌 오가노이드 사진에서 영역을 칠하는 방법 넷을 비교하면 어느 것이 낫나? 학습 오가노이드는 몇 개면 충분한가? (Zenodo 공개 데이터) | 완료 (2026-12-09) |
 
 ## 실행
