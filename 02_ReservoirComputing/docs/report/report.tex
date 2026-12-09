@@ -146,6 +146,14 @@ A vs B5, B2.5: 근거가 없어 예측하지 않음 & B2.5 $\ge$ A $>$ B5 & -- \
 \end{tabular}
 \end{table}
 
+\subsection{추가 분석: 뉴런을 섞어 읽으면 (2026-12-09)}
+\lead{뉴런을 섞어 읽을수록 정확도는 꾸준히 떨어졌지만, 6개씩 섞여도 구분은 유지됐다.} 전극 하나에는 뉴런 여럿의 신호가 섞여 들어온다. 이를 흉내 내려고 뉴런 60개를 무작위로 같은 크기 묶음 $k$개로 나누고, 묶음마다 평균을 낸 ``가짜 전극'' $k$개로 4분류를 다시 했다(cv10, 묶음은 무작위 20번, 설정은 실행 전에 고정). 프레임별 방법 C의 정확도는 79.2\%($k=60$)에서 74.5\%($k=30$), 59.3\%($k=10$), 27.3\%($k=1$)로 내려갔다. $k=10$에서도 16개 중 15개가 라벨 섞기 상위 5\%를 넘었고, $k=1$에서는 3개만 넘었다. 10초 평균 방법 A는 $k=1$에서도 38.4\%였다. 실행 전 예측(``$k=10$이면 떨어지고 $k=1$이면 무너진다'')은 맞았다. 뉴런 둘만 섞어도 정확도가 떨어지므로 뉴런마다 다른 정보가 있었다. 다만 손해가 ``섞여서''인지 ``숫자가 적어서''인지는 같은 $k$에서 뉴런을 골라 쓰는 비교를 해야 가를 수 있다(Figure~\ref{fig:pool}).
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.78\linewidth]{../../figures/m4_pooling_accuracy.pdf}
+\caption{가짜 전극 수 $k$(전극 하나에 섞인 뉴런 수)에 따른 4분류 정확도. 진한 선은 16개 네트워크 평균, 옅은 선은 네트워크별이다. 점선은 우연 수준 25\%.}\label{fig:pool}
+\end{figure}
+
 \section{한계와 다음 질문}
 \lead{``뉴런이 소리를 알아듣는다''는 과대해석이다.} 학습과 시험 모두 같은 녹음 네 개에 대한 반응이다. 그래서 이 결과는 ``들은 것을 다시 알아본다'' 정도로만 말할 수 있다. 알아듣는다고 하려면 새 화자나 새 발화를 구별해야 하는데, 화자를 바꾸자 정확도는 60--65\%에 그쳤다.
 
@@ -163,7 +171,7 @@ A vs B5, B2.5: 근거가 없어 예측하지 않음 & B2.5 $\ge$ A $>$ B5 & -- \
 네 음성을 빛 자극으로 받은 배양 뉴런망의 칼슘 반응에는 어떤 소리였는지가 선형 분류기로 읽힐 만큼 남아 있었다. 숫자 정보는 자극 직후 2.5초에, 화자 정보는 그 뒤까지 남았다. 4분류는 모든 방법에서 구분 가능했고, 프레임별 학습이 가장 정확했다. 그러나 화자가 바뀌면 정확도가 60--65\%로 떨어졌다. 이 데이터가 보여 주는 것은 같은 녹음을 다시 알아보는 수준이다.
 
 \vspace{0.5em}
-{\small \noindent\textbf{재현.} 코드와 결과 요약은 저장소 \texttt{02\_ReservoirComputing/}에 있다(\texttt{m1/}, \texttt{m2/}, \texttt{m2/results/*\_summary.csv}). 결과 전에 고정한 계획과 판정 기준은 \texttt{BRIEF.md}에 있다. 원본 데이터는 CC BY-NC-ND 4.0이라 저장소에 포함하지 않았다.}
+{\small \noindent\textbf{재현.} 코드와 결과 요약은 저장소 \texttt{02\_ReservoirComputing/}에 있다(\texttt{m1/}, \texttt{m2/}, \texttt{m2/results/*\_summary.csv}, 추가 분석 \texttt{m4/}). 결과 전에 고정한 계획과 판정 기준은 \texttt{BRIEF.md}에 있다. 원본 데이터는 CC BY-NC-ND 4.0이라 저장소에 포함하지 않았다.}
 
 \begin{thebibliography}{9}\small
 \bibitem{sumi} T.~Sumi \textit{et al.}, ``Biological neurons act as generalization filters in reservoir computing,'' \textit{PNAS}, 2023. \href{https://doi.org/10.1073/pnas.2217008120}{doi:10.1073/pnas.2217008120}

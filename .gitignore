@@ -49,6 +49,7 @@ __pycache__/
 !/02_ReservoirComputing/figures/m2_*_confusion.png
 !/02_ReservoirComputing/figures/m2_summary_overview.*
 !/02_ReservoirComputing/figures/m2_appx_*
+!/02_ReservoirComputing/figures/m4_pooling_accuracy.*
 # 03: 진행 로그와 한 장 요약(CC BY 4.0 데이터로 만든 결과이므로 그림·CSV는 올린다)
 /03_Organoid-Segmentation/m1/results/**/run.log
 /03_Organoid-Segmentation/m1/results/run.log
