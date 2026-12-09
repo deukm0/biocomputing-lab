@@ -19,7 +19,8 @@
   "links": {
     "live": null,
     "repo": "https://github.com/deukm0/biocomputing-lab",
-    "writeup": null
+    "writeup": null,
+    "report": "https://github.com/deukm0/biocomputing-lab/blob/main/02_ReservoirComputing/docs/report/report.pdf"
   },
   "highlights": [
     "쥐 뉴런 접시 16개 모두에서 네 소리(여·남 × zero·one)를 우연 수준 25%보다 높게, 최고 79%로 구분했습니다",
