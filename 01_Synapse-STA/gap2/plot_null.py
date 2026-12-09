@@ -11,7 +11,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parents[1] / "data_analysis_code"))
+sys.path.insert(0, str(HERE.parents[1] / "external" / "data_analysis_code"))
 from data import FS, load_fig4g  # noqa: E402
 from fig6a import load_trace  # noqa: E402
 from null_sta import PERIODS, null_stas  # noqa: E402

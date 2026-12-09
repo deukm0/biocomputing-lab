@@ -1,7 +1,7 @@
 # 그림 노트
 
 이해를 도운 그림과 그 설명을 모아 둔다. 그림마다: 무엇을 보여 주나 / 읽는 법 / 알게 된 것. 새 그림은 단계 순서대로 아래에 추가한다.
-개념 요약표는 [CONCEPTS.md](CONCEPTS.md), 결정 과정은 [WORKLOG.md](WORKLOG.md).
+개념 요약표는 [LEARNED.md](LEARNED.md), 결정 과정은 [WORKLOG.md](WORKLOG.md).
 
 ---
 

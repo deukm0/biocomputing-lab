@@ -29,7 +29,7 @@
   "verdict": "구분할 수 있습니다 — 네 소리를 16개 접시 모두에서 우연보다 높게, 최고 79%로 구분했습니다. 다만 화자를 바꾸면 60~65%로 떨어져, 같은 녹음을 다시 알아보는 수준이지 숫자를 일반화해 알아듣는 수준은 아니었습니다.",
   "featuredRank": 1,
   "kind": "research",
-  "repoPath": "02_ResorvoirComputing",
+  "repoPath": "02_ReservoirComputing",
   "tags": [
     "바이오",
     "리저버 컴퓨팅"

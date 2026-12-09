@@ -1,6 +1,6 @@
 """M2: Fig4c(출발 픽셀 5106)의 STA 4,095개를 판정하고 SI Fig 11 라벨 23개와 비교한다.
 
-판정 기준(BRIEF 덧붙임, 2026-10-30): 재현율·정밀도 둘 다 95% 이상이면 성공.
+판정 기준(PREDICTION 덧붙임, 2026-10-30): 재현율·정밀도 둘 다 95% 이상이면 성공.
 비교 조건: ① 코드 AP 템플릿 ② Fig4a 그림 AP 템플릿 ③ 정렬 끔
 실행: ~/.venvs/biocomp/bin/python 01_Synapse-STA/m2/judge_fig4c.py
 """
@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data_analysis_code"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "external" / "data_analysis_code"))
 from data import load_fig4c, load_templates  # noqa: E402
 from judge import judge  # noqa: E402
 

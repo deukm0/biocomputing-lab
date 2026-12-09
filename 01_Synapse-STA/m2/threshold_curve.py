@@ -10,7 +10,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data_analysis_code"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "external" / "data_analysis_code"))
 from data import load_fig4c  # noqa: E402
 from judge import TYPES, correlations, judge  # noqa: E402
 

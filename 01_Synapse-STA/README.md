@@ -6,7 +6,7 @@
 
 ## 질문
 
-처음 해 보는 생물 분야를 논문 재현으로 이해하고, 공개 데이터로 직접 구현한 뒤, 그 방법에 틈이나 개선점이 있는지 찾는다. 판정 기준은 결과를 보기 전에 [BRIEF.md](BRIEF.md)에 적어 두었다.
+처음 해 보는 생물 분야를 논문 재현으로 이해하고, 공개 데이터로 직접 구현한 뒤, 그 방법에 틈이나 개선점이 있는지 찾는다. 판정 기준은 결과를 보기 전에 [PREDICTION.md](PREDICTION.md)에 적어 두었다.
 
 ## 방법
 
@@ -31,16 +31,16 @@
 
 | 위치 | 내용 | 출처 |
 |---|---|---|
-| `data_analysis_code/data.py`, `data_analysis_code/test_data.py` | 데이터 경로·로더, 로더 테스트 | 이 저장소에서 작성 |
-| `data_analysis_code/templates.py` | 템플릿 4개(AP, EPSP, IPSP, AP+EPSP) 생성 | **논문 코드에서 옮김:** `CNEALib_Mapping.py`의 `Template_AP`, `Template_PSP`, 기본 템플릿 설정(2404~2406행) |
-| `data_analysis_code/judge.py` | STA 하나를 템플릿과 비교해 종류를 판정 | **논문 코드에서 옮김:** `CNEALib_Mapping.py` 2533~2672행 `Relation_Define_STA_v5` |
+| `external/data_analysis_code/data.py`, `external/data_analysis_code/test_data.py` | 데이터 경로·로더, 로더 테스트 | 이 저장소에서 작성 |
+| `external/data_analysis_code/templates.py` | 템플릿 4개(AP, EPSP, IPSP, AP+EPSP) 생성 | **논문 코드에서 옮김:** `CNEALib_Mapping.py`의 `Template_AP`, `Template_PSP`, 기본 템플릿 설정(2404~2406행) |
+| `external/data_analysis_code/judge.py` | STA 하나를 템플릿과 비교해 종류를 판정 | **논문 코드에서 옮김:** `CNEALib_Mapping.py` 2533~2672행 `Relation_Define_STA_v5` |
 | `01_Synapse-STA/m0`~`m4` | 마일스톤별 실험 스크립트와 결과 표 | 이 저장소에서 작성 |
 | `01_Synapse-STA/gap2` | 추가 분석: 논문과 어긋난 부분(Fig6a 원신호·가짜 STA·판정 규칙 효과) | 이 저장소에서 작성 |
 
 그 밖의 폴더: `figures/`는 모든 그림(`m0_`~`m4_`, `gap2_`로 시작), `docs/`는 정리 보고서(`report/`, 커밋함)와 실험 1 전달노트(개인 노트, 커밋 안 함). 논문과 보충자료 PDF는 루트 `00_papers/실험/01_STA/`에 둔다(커밋 안 함). 원본 데이터는 저장소 루트의 `data/harvard_dataverse/`에 둔다([데이터_출처.md](../데이터_출처.md)).
 
 - **옮긴 코드의 권리:** 원본 저장소([JunWISN/CNEA_Intracellular_Shared](https://github.com/JunWISN/CNEA_Intracellular_Shared))에는 라이선스가 명시되어 있지 않다. 위 두 파일의 원 저작권은 원저자에게 있고, 논문 결과를 재현·검증하려는 목적으로만 옮겼다. 원저자가 요청하면 삭제한다.
-- **AI 활용:** 코드는 AI 코딩 도구(Claude Code)로 작성했다. 단계마다 무엇을 확인할지, 결과를 보기 전의 판정 기준([BRIEF.md](BRIEF.md)), 결과 해석과 논문과의 비교는 내가 정했다. 내가 낸 가설은 문서에 [내 아이디어]로 표시했다. 커밋마다 `Co-Authored-By: Claude`가 붙어 있다.
+- **AI 활용:** 코드는 AI 코딩 도구(Claude Code)로 작성했다. 단계마다 무엇을 확인할지, 결과를 보기 전의 판정 기준([PREDICTION.md](PREDICTION.md)), 결과 해석과 논문과의 비교는 내가 정했다. 내가 낸 가설은 문서에 [내 아이디어]로 표시했다. 커밋마다 `Co-Authored-By: Claude`가 붙어 있다.
 
 **23/23의 범위:** 논문 전체의 재현율이 아니다. 출발 픽셀 5106 하나의 STA 4,095개를 판정해, 논문(SI Fig 11)이 연결로 판정한 23개를 종류까지 모두 맞힌 결과다. 검증된 것은 판정 단계(아래 ③·④)다.
 
@@ -126,7 +126,7 @@
 PY=~/.venvs/biocomp/bin/python
 
 # 공통 코드 테스트
-cd data_analysis_code && $PY test_data.py && cd ..
+cd external/data_analysis_code && $PY test_data.py && cd ..
 
 # 세션 0: 평균으로 잡음 줄이기
 $PY 01_Synapse-STA/m0/averaging_demo.py
@@ -162,4 +162,4 @@ $PY 01_Synapse-STA/gap2/submap_repeat.py
 
 ## 문서
 
-[BRIEF.md](BRIEF.md) · [STATE.md](STATE.md) · [BACKLOG.md](BACKLOG.md) · [WORKLOG.md](WORKLOG.md) · [CONCEPTS.md](CONCEPTS.md) · [METHOD.md](METHOD.md) · [FIGURES.md](FIGURES.md) (그림과 설명)
+[PREDICTION.md](PREDICTION.md) · [STATE.md](STATE.md) · [BACKLOG.md](BACKLOG.md) · [WORKLOG.md](WORKLOG.md) · [LEARNED.md](LEARNED.md) · [METHOD.md](METHOD.md) · [FIGURES.md](FIGURES.md) (그림과 설명)

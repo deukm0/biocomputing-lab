@@ -12,7 +12,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "data_analysis_code"))
+sys.path.insert(0, str(ROOT / "external" / "data_analysis_code"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from data_analysis_code.data import load_fig4d  # noqa: E402
 from judge import THRESHOLDS, judge  # noqa: E402

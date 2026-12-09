@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "data_analysis_code"))
+sys.path.insert(0, str(HERE.parents[1] / "external" / "data_analysis_code"))
 from data import data_dir, load_fig4g  # noqa: E402
 
 FIGDIR = Path(__file__).resolve().parents[1] / "figures"   # 그림은 실험 폴더의 figures/에 모은다
