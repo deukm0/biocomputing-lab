@@ -107,7 +107,7 @@
 
 ## 먼저 볼 문서
 
-- **[정리 보고서 (PDF)](docs/report/report.pdf)**: 이것 하나만 보면 실험 전체를 알 수 있게 썼다. 본문 4쪽에 부록(용어 정리, 모든 방법의 결과와 혼동 행렬)이 붙어 있다. 원본은 `docs/report/report.tex`이고, `tectonic report.tex`로 빌드한다.
+- **[정리 보고서 (PDF)](docs/report/report.pdf)**: 이것 하나만 보면 실험 전체를 알 수 있게 썼다. 본문 5쪽에 부록(용어 정리, 모든 방법의 결과와 혼동 행렬)이 붙어 있다. 원본은 `docs/report/report.tex`이고, `tectonic report.tex`로 빌드한다.
 - [프로젝트 허브 페이지](https://deukm0-project-hub.vercel.app/projects/neuron-readout): 결과 세 가지를 그림 타일로 요약했고, 저장한 실제 예측을 다시 보여 주는 4분류 데모가 있다(데모 원본은 `../.projects/neuron-readout.demo.html`).
 - [현재 상태](STATE.md)와 [작업 기록](WORKLOG.md), [개념 노트](LEARNED.md)
 - [PREDICTION](PREDICTION.md): 기본 실험의 질문·방법·사용자 예측·판정 기준 (2026-12-02 확정, 결과 전)
@@ -124,7 +124,7 @@
 | `docs/` | 실험 계획, 데이터 사전 점검, 정리 보고서(`report/`) | 추적 대상 |
 | `figures/` | 결과 그림(정확도·혼동 행렬)과 반응 시각화 | 결과 그림만 추적. 반응 예시·조건 간 상관은 제외 |
 | `external/data/` (저장소 루트) | Tohoku 원본(`tohoku/`)과 Zenodo에서 받은 MNIST·오가노이드 자료(`zenodo_mnist/`, `zenodo_organoid/`) | 제외 |
-| `docs/` (저장소 루트) | 실험을 넘는 조사: 공개 데이터 점검, 시장·에너지 조사, 공통 역량 | 추적 대상 |
+| `docs/` (저장소 루트) | 실험을 넘는 조사: 공개 데이터 점검 | 추적 대상 (`공개_데이터_점검.md`) |
 | `external/paper_code/` (저장소 루트) | 받아 읽은 외부 코드 사본 | 제외 |
 
 Tohoku 원본 데이터의 공개 조건은 [Zenodo](https://zenodo.org/records/7792577)에 CC BY-NC-ND 4.0으로 표시돼 있다(받은 다른 두 자료는 CC BY 4.0). 원본 데이터와 사본은 저장소에 올리지 않는다. 자료를 재배포하거나 사업에 이용할 때는 해당 조건을 별도로 확인한다.
