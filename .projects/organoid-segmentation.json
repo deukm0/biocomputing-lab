@@ -172,28 +172,9 @@
         "open": {
           "question": "학습 없이 쓰는 도구로 충분할까, 정답을 가르친 모델이 필요할까?",
           "answer": "정답으로 학습한 SegFormer가 가장 높았습니다. SAM은 알려 주는 방법에 크게 좌우됐고, 상자를 주면 우물 테두리나 배경을 땄습니다.",
-          "chart": {
-            "title": "방법별 Dice(실험실 A)",
-            "unit": "%",
-            "bars": [
-              {
-                "label": "SAM + 상자",
-                "value": 29.6
-              },
-              {
-                "label": "고전",
-                "value": 72.8
-              },
-              {
-                "label": "SAM + 점",
-                "value": 92.9
-              },
-              {
-                "label": "SegFormer",
-                "value": 96.1,
-                "highlight": true
-              }
-            ]
+          "image": {
+            "src": "/story/organoid-methods.png",
+            "alt": "네 방법의 사진별 Dice 점 분포. SegFormer는 점이 90% 위에 몰려 있고, SAM에 상자를 준 방식은 0% 근처에 몰려 있다. 평균은 실험실 A/B 순으로 SegFormer 96.1/95.5, SAM+점 92.9/91.2, 고전 72.8/62.1, SAM+상자 29.6/15.6."
           }
         }
       },
@@ -204,21 +185,10 @@
         "note": "A로 배워 B 시험",
         "open": {
           "question": "처음 보는 실험실의 사진에서도 점수가 유지될까?",
-          "answer": "평균은 거의 유지됐지만, Dice 80% 미만으로 크게 틀린 사진은 12장에서 44장으로 늘었습니다.",
-          "chart": {
-            "title": "실험실 B 사진의 Dice",
-            "unit": "%",
-            "bars": [
-              {
-                "label": "A로 배움",
-                "value": 94.0
-              },
-              {
-                "label": "B로 배움",
-                "value": 95.5,
-                "highlight": true
-              }
-            ]
+          "answer": "평균은 거의 유지됐지만, A만 배운 모델은 Dice 80% 미만으로 크게 틀린 사진이 44장이었습니다. 두 실험실 사진으로 배운 모델은 12장이었습니다.",
+          "image": {
+            "src": "/story/organoid-transfer.png",
+            "alt": "실험실 B 사진 704장의 Dice 점 분포. Dice 80% 미만 사진이 A와 B로 배운 모델은 12장(평균 95.5%), A만 배운 모델은 44장(평균 94.0%)."
           }
         }
       },
@@ -230,21 +200,9 @@
         "open": {
           "question": "오가노이드 2개만으로 충분할까?",
           "answer": "50번 중 32번만 통과해 기준(48번)에 못 미쳤습니다. 통과 여부는 어떤 오가노이드를 뽑느냐에 크게 달렸습니다.",
-          "chart": {
-            "title": "50번 중 통과한 횟수",
-            "unit": "번",
-            "bars": [
-              {
-                "label": "통과",
-                "value": 32,
-                "highlight": true
-              },
-              {
-                "label": "기준",
-                "value": 48
-              }
-            ],
-            "max": 50
+          "image": {
+            "src": "/story/organoid-pairs.png",
+            "alt": "2개를 50번 뽑아 학습한 결과를 실험실 A와 B의 평균 Dice로 찍은 산점도. 두 기준 94%를 모두 넘은 통과가 32번, 미달이 18번이다."
           }
         }
       },
