@@ -9,7 +9,7 @@
 공개 데이터로 하는 바이오컴퓨팅 개인 실험 저장소. 웻랩 없이 노트북만으로 한다.
 실험마다 폴더 하나(`01_Synapse-STA/` …). 실험끼리 공유하는 것은 루트의 `external/`에 둔다: 데이터를 읽고 분석하는 내 코드 `external/data_analysis_code/`(예전 `common/`), 논문 저자 코드 사본 `external/paper_code/`, 원본 데이터 `external/data/`(출처 정리는 `external/data/데이터_출처.md`, 올리지 않음). 실험을 넘는 조사 문서 `docs/`, 논문 PDF는 모두 `00_papers/`(실험에 쓴 것은 `실험/`, 나머지는 주제 폴더, 목록은 `논문목록.md`).
 실험 폴더 구조(번호 접두사 없음): 문서 7종(README·PREDICTION·BACKLOG·STATE·WORKLOG·LEARNED·FIGURES) + 마일스톤 코드 `m0/`, `m1/` … + 그림은 모두 `figures/`에 `mN_` 접두사로 + 그 실험만의 문서 `docs/` (논문 PDF는 실험 폴더에 두지 않는다).
-끝난 실험: **03_Organoid-Segmentation**(뇌 오가노이드 사진 분할, 2026-12-09 완료, README 다음 질문은 사용자가 쓰기 전), **02_ReservoirComputing**(Tohoku 배양 뉴런 반응으로 음성 조건 분류, 2026-12-05), **01_Synapse-STA**(2026-11-13). 진행 중인 실험은 없다.
+끝난 실험: **03_Organoid-Segmentation**(뇌 오가노이드 사진 분할, 2026-12-09 완료), **02_ReservoirComputing**(Tohoku 배양 뉴런 반응으로 음성 조건 분류, 2026-12-05), **01_Synapse-STA**(2026-11-13). 진행 중인 실험은 없다.
 
 ## 문서 지도
 
