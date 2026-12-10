@@ -91,4 +91,91 @@ $N$ & 차이 A / B & 0.94 통과(50번 중) & 판정 \\
 \bibitem{data} 공개 데이터: 뇌 오가노이드 사진과 분할 정답, Zenodo record 10301912, CC BY 4.0. \url{https://zenodo.org/records/10301912}
 \bibitem{paper} 위 데이터의 논문. \href{https://doi.org/10.1038/s41597-024-03330-z}{doi:10.1038/s41597-024-03330-z}
 \end{thebibliography}
+
+\clearpage
+\appendix
+\renewcommand{\thefigure}{\Alph{section}\arabic{figure}}
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+
+\section{용어 정리}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries}p{0.2\linewidth} p{0.74\linewidth}}
+\toprule
+뇌 오가노이드 & 줄기세포를 입체로 키워 만든 작은 뇌 비슷한 조직. \\
+분할(segmentation) & 사진에서 대상이 차지한 픽셀을 칠하는 일. 칠한 넓이가 곧 크기다. \\
+Dice & $2\times$겹친 넓이 $/$ (모델 넓이 $+$ 정답 넓이). 1이면 완전히 같고 0이면 전혀 겹치지 않는다. \\
+고전 영상처리 & 학습 없이 밝기가 급하게 바뀌는 곳을 테두리로 보는 규칙 기반 방법. \\
+SAM & 점이나 상자로 위치를 알려 주면 그 물체를 따 주는 범용 분할 모델. \\
+SegFormer & 일반 사진으로 사전학습한 분할 모델. 여기서는 작은 크기(MiT-B0)를 정답 사진으로 더 학습했다. \\
+교차검증, 회차 & 오가노이드를 5묶음으로 나눠 한 묶음을 시험, 나머지를 학습에 쓰는 것을 5번 돌리는 평가법. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{방법별 점수}
+\setcounter{figure}{0}\setcounter{table}{0}
+\begin{figure}[H]
+\centering\includegraphics[width=0.9\linewidth]{../../figures/m1_scores.png}
+\caption{방법별 평균 Dice(실험실 A·B).}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\caption{크게 틀린 사진(Dice 0.8 미만) 수와 넓이 오차의 중앙값. 실험실마다 사진은 약 700장이다.}
+\begin{tabular}{l ccc}
+\toprule
+방법 & 0.8 미만 A & 0.8 미만 B & 넓이 오차 중앙값 \\
+\midrule
+SegFormer & 8 & 12 & 3.1\% \\
+SAM + 점 & 79 & 90 & 3.9\% \\
+고전 영상처리 & 255 & 335 & 29.6\% \\
+SAM + 상자 & 580 & 667 & 262.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{추가 실험}
+\setcounter{figure}{0}\setcounter{table}{0}
+\lead{한 실험실 사진으로만 배우면.} 처음 보는 실험실에서도 평균은 거의 유지됐다. 다만 A로만 배워 B를 보면 크게 틀리는 사진이 12장에서 44장으로 늘었다.
+\begin{table}[H]
+\centering\small
+\caption{학습 실험실에 따른 평균 Dice(괄호는 0.8 미만 사진 수).}
+\begin{tabular}{l cc}
+\toprule
+학습 & 실험실 A 시험 & 실험실 B 시험 \\
+\midrule
+둘 다 & 0.961 (8) & 0.955 (12) \\
+A만 & 0.965 (7) & 0.940 (44) \\
+B만 & 0.952 (14) & 0.956 (9) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lead{오가노이드 2개를 무작위로 50번 뽑으면.} 판정 기준(돌리기 전에 정함)은 50번 중 48번 이상이 A·B 모두 평균 Dice 0.94 이상이면 충분하다는 것이었다. 결과는 32번 통과로 기준 미달이다.
+\begin{table}[H]
+\centering\small
+\caption{50번의 평균 Dice 분포.}
+\begin{tabular}{l cc}
+\toprule
+ & 실험실 A & 실험실 B \\
+\midrule
+평균 & 0.952 & 0.940 \\
+가장 낮은 쌍 $\sim$ 가장 높은 쌍 & 0.939 $\sim$ 0.963 & 0.921 $\sim$ 0.957 \\
+0.8 미만 사진 비율(중앙값 / 최대) & 2.1\% / 7.0\% & 4.2\% / 11.2\% \\
+0.94에 못 미친 횟수 & 2 & 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{학습 수에 따른 평균과 큰 실패}
+\setcounter{figure}{0}\setcounter{table}{0}
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\linewidth]{../../figures/m1_training_size.png}
+\caption{학습 오가노이드 수에 따른 평균 Dice와 크게 틀린 사진 수. 회차마다 한 번만 뽑은 결과라 뽑기에 따라 흔들린다.}
+\end{figure}
+평균은 거의 변하지 않지만, 크게 틀리는 사진은 실험실 B에서 36장(2개)에서 12장(약 51개)으로 줄었다. 50번씩 뽑은 결과는 본문에 있다.
+
 \end{document}
